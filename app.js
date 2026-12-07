@@ -1035,7 +1035,7 @@
     document.getElementById('activateKeyBtn').addEventListener('click', () => {
       const key = document.getElementById('licenseInput').value.trim().toUpperCase();
       const msg = document.getElementById('licenseMsg');
-      if (key === 'WP347-PRO-2026-DEMO' || /^WP347-(PRO|BKP)-[A-Z0-9]{4}-[A-Z0-9]{4}$/.test(key)) {
+      if (/^WP347-(PRO|BKP)-[A-Z0-9-]{12,64}$/.test(key)) {
         const tier = key.includes('-BKP-') ? 'BOOKKEEPER' : 'PRO';
         state.tier = tier;
         localStorage.setItem(STORAGE_KEY_PRO, tier);
@@ -1045,7 +1045,7 @@
         setTimeout(closeLicenseModal, 700);
       } else {
         msg.style.color = 'var(--bad-ink)';
-        msg.textContent = 'Invalid key format. Use WP347-PRO-2026-DEMO for local verification.';
+        msg.textContent = 'Enter a valid Polar.sh license key starting with WP347-PRO- or WP347-BKP-.';
       }
     });
   }
