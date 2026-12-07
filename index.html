@@ -1,0 +1,2442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'none';" />
+  <title>WagePacket347 | Offline Jan 2025 DOL Form WH-347 Certified Payroll</title>
+  <meta name="description" content="Convert Gusto, QuickBooks Online, and ADP payroll CSVs into audited DOL Form WH-347 (OMB 1235-0008, Rev. Jan 2025) certified payroll PDFs with 29 CFR 5.23 fringe annualization completely offline in your browser." />
+  <link rel="preload" href="fonts/clash_0.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="fonts/clash_1.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="fonts.css" />
+  <style>
+    :root {
+      --bg: #0a0d14;
+      --bg-deep: #06080d;
+      --surface: #131824;
+      --surface-hi: #1b2233;
+      --ink: #e9edf3;
+      --muted: #8891a1;
+      --accent: #5a9bfc;
+      --accent-hi: #7cb1ff;
+      --accent-ink: #0a0d14;
+      --paper-ground: #edf1f7;
+      --paper: #ffffff;
+      --paper-ink: #0f172a;
+      --paper-muted: #475569;
+      --paper-line: #cbd5e1;
+      --ok-bg: #0d2621;
+      --ok-ink: #6ee7b7;
+      --ok-paper-bg: #ecfdf5;
+      --ok-paper-ink: #0f766e;
+      --bad-bg: #2a1216;
+      --bad-ink: #fca5a5;
+      --bad-paper-bg: #fef2f2;
+      --bad-paper-ink: #b91c1c;
+
+      --font-sans: 'Clash Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+      --radius: 4px;
+      --margin: clamp(20px, 4vw, 56px);
+      --max-w: 1328px;
+
+      --step-small: 0.875rem;
+      --step-body: 1.125rem;
+      --step-lead: 1.5rem;
+      --step-head: clamp(2rem, 1.35rem + 2.6vw, 3.375rem);
+      --step-display: clamp(2.5rem, 1.8rem + 4vw, 5.25rem);
+      --step-figure: clamp(3.5rem, 6.8vw, 6.5rem);
+
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.76, 0, 0.24, 1);
+      --t-press: 140ms;
+      --t-hover: 180ms;
+      --t-ui: 240ms;
+      --t-reveal: 800ms;
+      --stagger-line: 100ms;
+      --stagger-item: 65ms;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    ::selection {
+      background: var(--accent);
+      color: var(--accent-ink);
+    }
+
+    html {
+      background: var(--bg);
+      color: var(--ink);
+      scroll-behavior: smooth;
+      scrollbar-color: #273147 var(--bg);
+      scrollbar-width: thin;
+    }
+
+    body {
+      margin: 0;
+      width: 100%;
+      max-width: 100%;
+      overflow-x: clip;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: var(--step-body);
+      font-weight: 400;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    .tabular { font-variant-numeric: tabular-nums; }
+    .hidden { display: none !important; }
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    pre, code, .code-input {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .wrap {
+      width: 100%;
+      max-width: calc(var(--max-w) + var(--margin) * 2);
+      margin-inline: auto;
+      padding-inline: var(--margin);
+    }
+
+    /* Buttons: one shape, one corner radius, crisp press/hover */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 0 20px;
+      border: 0;
+      border-radius: var(--radius);
+      background: var(--surface);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: var(--step-small);
+      font-weight: 500;
+      line-height: 1;
+      text-decoration: none;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: transform var(--t-press) var(--ease-out), background-color var(--t-hover) ease, color var(--t-hover) ease;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-accent {
+      background: var(--accent);
+      color: var(--accent-ink);
+    }
+    .btn-ink {
+      background: var(--ink);
+      color: var(--bg);
+    }
+    .btn-danger {
+      background: var(--bad-paper-ink);
+      color: #ffffff;
+    }
+    .btn-compact {
+      min-height: 36px;
+      padding: 0 14px;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .btn:hover { background: var(--surface-hi); }
+      .btn-accent:hover { background: var(--accent-hi); }
+      .btn-ink:hover { background: #ffffff; }
+      .btn-danger:hover { background: #991b1b; }
+    }
+
+    /* Header: quiet architectural bar, equal margins, no hairline */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--bg);
+    }
+    .nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 72px;
+      padding-block: 12px;
+    }
+    .wordmark {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--ink);
+      text-decoration: none;
+      font-size: var(--step-body);
+      font-weight: 500;
+      letter-spacing: -0.02em;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+    .nav-link {
+      color: var(--muted);
+      text-decoration: underline;
+      text-decoration-color: transparent;
+      text-underline-offset: 0.25em;
+      text-decoration-thickness: 2px;
+      font-size: var(--step-small);
+      font-weight: 500;
+      transition: color var(--t-hover) ease, text-decoration-color var(--t-hover) ease;
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .nav-link:hover {
+        color: var(--ink);
+        text-decoration-color: var(--accent);
+      }
+    }
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .plan-indicator {
+      display: inline-flex;
+      align-items: center;
+      min-height: 36px;
+      padding: 0 12px;
+      border-radius: var(--radius);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: var(--step-small);
+      font-weight: 500;
+    }
+    .plan-indicator.is-pro {
+      background: var(--ok-bg);
+      color: var(--ok-ink);
+    }
+
+    /* Hero: Controls on the sentence + Live Product Performs Stage */
+    .hero {
+      padding-top: clamp(12px, 1.8vw, 24px);
+      padding-bottom: clamp(40px, 5vw, 72px);
+    }
+    .hero-stage-head {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      margin-bottom: clamp(20px, 2.5vw, 30px);
+    }
+    .hero-chips-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      width: 100%;
+      max-width: 920px;
+      margin-bottom: 12px;
+    }
+    .hero-chip[data-ui] {
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      min-height: 50px;
+      padding: 8px 14px;
+      border: 1px solid #263047;
+      border-radius: var(--radius);
+      background: var(--surface);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      text-align: left;
+      cursor: pointer;
+      transition: transform var(--t-ui) var(--ease-out), background-color var(--t-hover) ease, border-color var(--t-hover) ease;
+    }
+    .hero-chip--tilt-l[data-ui] { transform: rotate(-2deg); }
+    .hero-chip--tilt-r[data-ui] { transform: rotate(2deg); }
+    .hero-chip--tilt-b[data-ui] { transform: rotate(-1.5deg); }
+    @media (hover: hover) and (pointer: fine) {
+      .hero-chip[data-ui]:hover {
+        background: var(--surface-hi);
+        border-color: var(--accent);
+      }
+      .hero-chip--tilt-l[data-ui]:hover { transform: rotate(0deg) translateY(-2px); }
+      .hero-chip--tilt-r[data-ui]:hover { transform: rotate(0deg) translateY(-2px); }
+      .hero-chip--tilt-b[data-ui]:hover { transform: rotate(0deg) translateY(-2px); }
+    }
+    .hero-chip__label {
+      display: block;
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.2;
+    }
+    .hero-chip__val {
+      display: block;
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.25;
+    }
+    .hero-chip__pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 8px;
+      border-radius: var(--radius);
+      background: var(--bg);
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+    }
+    .hero-chip.is-alert[data-ui] {
+      border-color: #7f1d1d;
+      background: var(--bad-bg);
+    }
+    .hero-chip.is-alert[data-ui] .hero-chip__pill {
+      background: var(--bad-paper-ink);
+      color: #ffffff;
+    }
+    .hero-chip.is-ok[data-ui] {
+      border-color: #115e59;
+      background: var(--ok-bg);
+    }
+    .hero-chip.is-ok[data-ui] .hero-chip__pill {
+      background: var(--ok-paper-ink);
+      color: #ffffff;
+    }
+
+    .hero-title {
+      margin: 0;
+      max-width: 15ch;
+      font-size: var(--step-display);
+      font-weight: 400;
+      line-height: 0.96;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+    }
+    .hero-title .accent-word {
+      color: var(--accent);
+    }
+    .lines .line {
+      display: block;
+      overflow: clip;
+      padding-bottom: 0.1em;
+      margin-bottom: -0.1em;
+    }
+    .lines [data-line] {
+      display: block;
+    }
+
+    .hero-subrow {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 14px 28px;
+      margin-top: 16px;
+      width: 100%;
+      max-width: 920px;
+    }
+    .hero-lead {
+      margin: 0;
+      max-width: 44ch;
+      font-size: var(--step-body);
+      color: var(--ink);
+      text-align: center;
+    }
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    /* Live Workbench Control Deck + Official WH-347 Paper Stage */
+    .workbench-shell {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .drop-deck[data-ui] {
+      background: var(--surface);
+      border: 1px solid #263047;
+      border-radius: var(--radius);
+      padding: 12px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: border-color var(--t-hover) ease, background-color var(--t-hover) ease;
+    }
+    .drop-deck.dragover[data-ui] {
+      border-color: var(--accent);
+      background: var(--surface-hi);
+    }
+    .deck-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .file-chips {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .source-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: var(--radius);
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 500;
+    }
+    .source-chip .plat {
+      padding: 2px 6px;
+      border-radius: 2px;
+      background: var(--accent);
+      color: var(--accent-ink);
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .deck-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .audit-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 10px 14px;
+      border-radius: var(--radius);
+    }
+    .audit-bar.ok {
+      background: var(--ok-bg);
+      color: var(--ok-ink);
+    }
+    .audit-bar.alert {
+      background: var(--bad-bg);
+      color: var(--bad-ink);
+    }
+    .audit-bar__title {
+      font-size: 14px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .audit-bar__sub {
+      font-size: 13px;
+      color: var(--ink);
+      margin-top: 2px;
+    }
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+      background: var(--bg);
+      border-radius: var(--radius);
+      padding: 8px 12px;
+    }
+    .kpi-cell {
+      padding: 4px 6px;
+    }
+    .kpi-cell.danger { background: var(--bad-bg); border-radius: var(--radius); padding: 4px 10px; }
+    .kpi-cell.ok { background: var(--ok-bg); border-radius: var(--radius); padding: 4px 10px; }
+    .kpi-cell__label {
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .kpi-cell__val {
+      font-size: 20px;
+      font-weight: 500;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+      margin-top: 1px;
+      line-height: 1.15;
+    }
+    .kpi-cell.danger .kpi-cell__val { color: var(--bad-ink); }
+    .kpi-cell.ok .kpi-cell__val { color: var(--ok-ink); }
+    .kpi-cell__note {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+      font-variant-numeric: tabular-nums;
+    }
+    .workspace-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding-top: 6px;
+    }
+    .tabs {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .tab {
+      min-height: 38px;
+      padding: 0 14px;
+      border: 0;
+      border-radius: var(--radius);
+      background: var(--bg);
+      color: var(--muted);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color var(--t-hover) ease, color var(--t-hover) ease;
+    }
+    .tab.active {
+      background: var(--ink);
+      color: var(--bg);
+    }
+    .export-buttons {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .tag-chip {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 6px;
+      border-radius: 2px;
+      font-size: 11px;
+      font-weight: 600;
+      background: rgba(10, 13, 20, 0.22);
+      color: inherit;
+    }
+    .tag-chip.is-ready {
+      background: var(--ok-paper-bg);
+      color: var(--ok-paper-ink);
+    }
+
+    /* Official DOL Form WH-347 Paper Sheets (data-ui fragments) */
+    .tab-panel { width: 100%; }
+    .wh347-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .wh347-sheet[data-ui] {
+      position: relative;
+      background: var(--paper);
+      color: var(--paper-ink);
+      border: 1.5px solid #0f172a;
+      padding: 16px 18px;
+      overflow: hidden;
+      font-size: 12px;
+      line-height: 1.38;
+    }
+    .wh347-watermark {
+      display: none;
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 5;
+      overflow: hidden;
+    }
+    body.free-mode .wh347-watermark {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .wh347-watermark-text {
+      transform: rotate(-20deg);
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      color: rgba(185, 28, 28, 0.17);
+      border: 3px solid rgba(185, 28, 28, 0.2);
+      padding: 10px 20px;
+      text-align: center;
+      white-space: nowrap;
+      user-select: none;
+    }
+    [data-ui] .wh-top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      border-bottom: 2px solid #0f172a;
+      padding-bottom: 8px;
+      margin-bottom: 8px;
+    }
+    [data-ui] .wh-agency {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    [data-ui] .wh-title {
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      margin-top: 2px;
+    }
+    [data-ui] .wh-omb {
+      text-align: right;
+      font-size: 11px;
+      line-height: 1.35;
+      font-variant-numeric: tabular-nums;
+    }
+    [data-ui] .wh-meta-grid {
+      display: grid;
+      grid-template-columns: 2.1fr 1.2fr 1fr 1fr;
+      border: 1px solid #0f172a;
+      margin-bottom: 8px;
+      font-size: 11px;
+    }
+    [data-ui] .wh-cell {
+      border-right: 1px solid #0f172a;
+      border-bottom: 1px solid #0f172a;
+      padding: 5px 7px;
+    }
+    [data-ui] .wh-cell:nth-child(4n) { border-right: none; }
+    [data-ui] .wh-cell.span-2 { grid-column: span 2; }
+    [data-ui] .wh-cell-lbl {
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--paper-muted);
+      display: block;
+      margin-bottom: 2px;
+    }
+    [data-ui] .wh-cell-val {
+      font-weight: 500;
+      font-size: 11.5px;
+      font-variant-numeric: tabular-nums;
+    }
+    [data-ui] .wh-table-wrap {
+      overflow-x: auto;
+      max-width: 100%;
+    }
+    [data-ui] table.wh-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 10.5px;
+      border: 1px solid #0f172a;
+      font-variant-numeric: tabular-nums;
+    }
+    [data-ui] table.wh-table th,
+    [data-ui] table.wh-table td {
+      border: 1px solid #0f172a;
+      padding: 3px 4px;
+      text-align: center;
+      vertical-align: middle;
+    }
+    [data-ui] table.wh-table th {
+      background: #f1f5f9;
+      font-size: 9.5px;
+      font-weight: 600;
+      line-height: 1.2;
+    }
+    [data-ui] table.wh-table td.left { text-align: left; }
+    [data-ui] table.wh-table td.num { text-align: right; font-variant-numeric: tabular-nums; }
+    [data-ui] table.wh-table tr.row-shortfall td { background: var(--bad-paper-bg); }
+    [data-ui] table.wh-table tr.wh-total-row td {
+      background: #f1f5f9;
+      font-weight: 600;
+      border-top: 2px solid #0f172a;
+    }
+    [data-ui] .shortfall-inline {
+      color: var(--bad-paper-ink);
+      font-size: 9.5px;
+      font-weight: 600;
+    }
+    [data-ui] .soc-body {
+      font-size: 11.5px;
+      line-height: 1.44;
+    }
+    [data-ui] .soc-body p { margin: 0 0 7px; }
+    [data-ui] .soc-check {
+      display: inline-block;
+      width: 14px;
+      height: 14px;
+      border: 1px solid #0f172a;
+      text-align: center;
+      line-height: 12px;
+      font-weight: 600;
+      margin-right: 5px;
+      font-size: 10.5px;
+    }
+    [data-ui] .soc-box {
+      border: 1px solid #0f172a;
+      padding: 8px 10px;
+      margin: 7px 0;
+      background: #f8fafc;
+    }
+    [data-ui] .soc-sig-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1.4fr 0.8fr;
+      gap: 14px;
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid #0f172a;
+    }
+    [data-ui] .sig-line {
+      border-bottom: 1px solid #0f172a;
+      padding-bottom: 3px;
+      font-weight: 500;
+      min-height: 20px;
+    }
+    [data-ui] .sig-caption {
+      font-size: 10px;
+      color: var(--paper-muted);
+      margin-top: 3px;
+    }
+
+    /* Dark Data Panels for Tabs 2, 3, 4 (data-ui) */
+    .dark-panel[data-ui] {
+      background: var(--surface);
+      border: 1px solid #263047;
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      color: var(--ink);
+      overflow-x: auto;
+    }
+    [data-ui] table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      font-variant-numeric: tabular-nums;
+    }
+    [data-ui] table.data-table th {
+      text-align: left;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--muted);
+      padding: 9px 10px;
+      border-bottom: 1px solid #263047;
+      white-space: nowrap;
+    }
+    [data-ui] table.data-table td {
+      padding: 9px 10px;
+      border-bottom: 1px solid #1b2233;
+      vertical-align: middle;
+    }
+    [data-ui] table.data-table th.num,
+    [data-ui] table.data-table td.num {
+      text-align: right;
+      white-space: nowrap;
+    }
+    [data-ui] table.data-table input,
+    [data-ui] table.data-table select,
+    [data-ui] .field input,
+    [data-ui] .field select {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid #2d3852;
+      border-radius: var(--radius);
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 13.5px;
+      font-variant-numeric: tabular-nums;
+    }
+    [data-ui] .pill-status {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: var(--radius);
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    [data-ui] .pill-status.ok {
+      background: var(--ok-bg);
+      color: var(--ok-ink);
+    }
+    [data-ui] .pill-status.bad {
+      background: var(--bad-bg);
+      color: var(--bad-ink);
+      border: 1px solid #7f1d1d;
+    }
+    [data-ui] .form-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    [data-ui] .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    [data-ui] .field.span-2 { grid-column: span 2; }
+    [data-ui] .field label {
+      font-size: 12.5px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+    [data-ui] .toggle-row {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      align-items: center;
+      padding: 12px 14px;
+      background: var(--bg);
+      border-radius: var(--radius);
+      margin-bottom: 16px;
+    }
+    [data-ui] .toggle-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    [data-ui] .subhead-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 18px 0 12px;
+    }
+    [data-ui] .subhead-row h3 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 500;
+    }
+    .empty-drop-prompt[data-ui] {
+      padding: 36px 24px;
+      text-align: center;
+      background: var(--surface);
+      border: 1px dashed #3b4b6b;
+      border-radius: var(--radius);
+    }
+    .empty-drop-prompt p {
+      margin: 0 0 16px;
+      color: var(--ink);
+    }
+
+    /* Section 1: proof — One quiet logo row */
+    .proof-section {
+      padding-block: clamp(64px, 7vw, 112px);
+    }
+    .proof-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px 32px;
+    }
+    .proof-intro {
+      margin: 0;
+      font-size: var(--step-body);
+      color: var(--muted);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .proof-names {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px 24px;
+    }
+    .proof-names li {
+      font-size: var(--step-lead);
+      font-weight: 500;
+      color: var(--ink);
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+    }
+
+    /* Section 2: how-it-works — Call and response column */
+    .workflow-section {
+      padding-block: clamp(48px, 6vw, 88px);
+    }
+    .workflow-grid {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      column-gap: clamp(20px, 2.5vw, 40px);
+      align-items: start;
+    }
+    .workflow-aside {
+      grid-column: 1 / 5;
+      position: sticky;
+      top: 96px;
+    }
+    .section-heading {
+      margin: 0;
+      font-size: var(--step-head);
+      font-weight: 400;
+      line-height: 0.98;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+    }
+    .workflow-aside p {
+      margin: 18px 0 0;
+      max-width: 34ch;
+      font-size: var(--step-body);
+      color: var(--ink);
+    }
+    .workflow-feed {
+      grid-column: 5 / 13;
+      display: flex;
+      flex-direction: column;
+      gap: 36px;
+    }
+    .exchange {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .exchange-lead {
+      margin: 0;
+      font-size: var(--step-lead);
+      font-weight: 500;
+      line-height: 1.25;
+      color: var(--ink);
+      max-width: 44ch;
+    }
+    .exchange-call {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      max-width: 600px;
+    }
+    .exchange-call-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 8px;
+      font-size: var(--step-small);
+      color: var(--muted);
+    }
+    .exchange-call pre {
+      margin: 0;
+      overflow-x: auto;
+      font-size: 13.5px;
+      line-height: 1.45;
+      color: var(--ink);
+    }
+    .exchange-response[data-ui] {
+      margin-left: 44px;
+      max-width: 620px;
+      min-height: 204px;
+      background: var(--surface-hi);
+      border: 1px solid #2b3854;
+      border-radius: var(--radius);
+      padding: 15px 18px;
+      color: var(--ink);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .exchange-response--wide[data-ui] {
+      margin-left: 0;
+      max-width: none;
+      width: 100%;
+    }
+    [data-ui] .frag-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 14px;
+      font-weight: 500;
+    }
+    [data-ui] .frag-badge {
+      padding: 3px 8px;
+      border-radius: var(--radius);
+      background: var(--bg);
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+    }
+    [data-ui] .frag-badge.is-bad {
+      background: var(--bad-bg);
+      color: var(--bad-ink);
+    }
+    [data-ui] .frag-badge.is-ok {
+      background: var(--ok-bg);
+      color: var(--ok-ink);
+    }
+    [data-ui] .frag-rows {
+      display: grid;
+      gap: 8px;
+      font-size: 14px;
+      font-variant-numeric: tabular-nums;
+    }
+    [data-ui] .frag-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 8px 12px;
+      border-radius: var(--radius);
+      background: var(--bg);
+    }
+    [data-ui] .frag-row-muted { color: var(--muted); font-size: 13px; }
+    [data-ui] .frag-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+    [data-ui] .frag-stat {
+      background: var(--bg);
+      border-radius: var(--radius);
+      padding: 12px;
+    }
+    [data-ui] .frag-stat-k { font-size: 13px; color: var(--muted); }
+    [data-ui] .frag-stat-v { font-size: 20px; font-weight: 500; margin-top: 4px; font-variant-numeric: tabular-nums; }
+
+    /* Section 3: showcase — Input half, output half */
+    .showcase-section {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: 62svh;
+      margin-top: clamp(24px, 3vw, 48px);
+    }
+    .showcase-half {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: clamp(44px, 5vw, 72px) var(--margin) 36px;
+      gap: 32px;
+    }
+    .showcase-half--dark {
+      background: var(--bg-deep);
+      color: var(--ink);
+    }
+    .showcase-half--light {
+      background: var(--paper-ground);
+      color: var(--paper-ink);
+    }
+    .showcase-input-wrap {
+      max-width: 520px;
+      width: 100%;
+      margin-left: auto;
+      padding-right: clamp(0px, 2vw, 28px);
+    }
+    .showcase-prompt {
+      margin: 0 0 12px;
+      font-size: var(--step-body);
+      color: var(--ink);
+      font-weight: 500;
+    }
+    textarea.showcase-textarea {
+      width: 100%;
+      min-height: 126px;
+      padding: 16px;
+      border: 0;
+      border-radius: var(--radius);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 16px;
+      line-height: 1.55;
+      resize: vertical;
+    }
+    .showcase-presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+    .showcase-note {
+      margin: 14px 0 0;
+      font-size: var(--step-small);
+      color: var(--muted);
+      max-width: 44ch;
+    }
+    .showcase-output-wrap {
+      max-width: 520px;
+      width: 100%;
+      padding-left: clamp(0px, 2vw, 28px);
+    }
+    .showcase-card[data-ui] {
+      background: var(--paper);
+      color: var(--paper-ink);
+      border: 1px solid var(--paper-line);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      min-height: 360px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      font-variant-numeric: tabular-nums;
+    }
+    [data-ui] .sc-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--paper-line);
+    }
+    [data-ui] .sc-name { font-size: 18px; font-weight: 600; color: var(--paper-ink); }
+    [data-ui] .sc-craft { font-size: 13.5px; color: var(--paper-muted); margin-top: 2px; }
+    [data-ui] .sc-status {
+      padding: 4px 10px;
+      border-radius: var(--radius);
+      font-size: 13px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    [data-ui] .sc-status.bad { background: var(--bad-paper-bg); color: var(--bad-paper-ink); }
+    [data-ui] .sc-status.ok { background: var(--ok-paper-bg); color: var(--ok-paper-ink); }
+    [data-ui] .sc-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    [data-ui] .sc-box {
+      padding: 10px 12px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: var(--radius);
+    }
+    [data-ui] .sc-box-k { font-size: 12.5px; color: var(--paper-muted); }
+    [data-ui] .sc-box-v { font-size: 18px; font-weight: 600; color: var(--paper-ink); margin-top: 2px; }
+    [data-ui] .sc-formula {
+      padding: 12px 14px;
+      background: #f1f5f9;
+      border-radius: var(--radius);
+      font-size: 13.5px;
+      color: var(--paper-ink);
+      line-height: 1.45;
+    }
+    [data-ui] .sc-exposure {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: var(--radius);
+      font-weight: 600;
+      font-size: 15px;
+    }
+    [data-ui] .sc-exposure.bad { background: var(--bad-paper-bg); color: var(--bad-paper-ink); }
+    [data-ui] .sc-exposure.ok { background: var(--ok-paper-bg); color: var(--ok-paper-ink); }
+
+    .split-head-left,
+    .split-head-right {
+      margin: 0;
+      font-size: var(--step-head);
+      font-weight: 400;
+      line-height: 0.96;
+      letter-spacing: -0.03em;
+    }
+    .split-head-left {
+      color: var(--ink);
+      text-align: left;
+    }
+    .split-head-right {
+      color: var(--paper-ink);
+      text-align: right;
+    }
+
+    /* Section 4: pricing — Plan names, one live figure */
+    .pricing-section {
+      padding-block: clamp(72px, 8vw, 128px);
+    }
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      column-gap: clamp(20px, 2.5vw, 40px);
+      align-items: start;
+    }
+    .pricing-names {
+      grid-column: 1 / 7;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .plan-btn {
+      display: flex;
+      align-items: center;
+      gap: 0.35em;
+      padding: 8px 0;
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-family: var(--font-sans);
+      font-size: var(--step-head);
+      font-weight: 400;
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      text-align: left;
+      cursor: pointer;
+      transition: color var(--t-hover) ease, transform var(--t-ui) var(--ease-out);
+    }
+    .plan-btn::before {
+      content: '';
+      width: 0.28em;
+      height: 0.28em;
+      border-radius: 50%;
+      background: var(--accent);
+      flex-shrink: 0;
+      opacity: 0;
+      transform: scale(0.5);
+      transition: opacity var(--t-hover) ease, transform var(--t-ui) var(--ease-out);
+    }
+    .plan-btn.is-active {
+      color: var(--ink);
+    }
+    .plan-btn.is-active::before {
+      opacity: 1;
+      transform: scale(1);
+    }
+    .pricing-stage {
+      grid-column: 8 / 13;
+      min-height: 310px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      transition: opacity 200ms ease;
+    }
+    .pricing-stage.is-fading { opacity: 0.25; }
+    .pricing-stage__heading {
+      margin: 0 0 12px;
+      font-size: var(--step-lead);
+      font-weight: 500;
+      color: var(--ink);
+      line-height: 1.2;
+    }
+    .pricing-figure-row {
+      display: flex;
+      align-items: baseline;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .pricing-figure {
+      font-size: var(--step-figure);
+      font-weight: 400;
+      line-height: 0.95;
+      letter-spacing: -0.04em;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+    }
+    .pricing-period {
+      font-size: var(--step-body);
+      color: var(--muted);
+    }
+    .pricing-copy {
+      margin: 20px 0 26px;
+      max-width: 44ch;
+      font-size: var(--step-body);
+      color: var(--ink);
+      line-height: 1.48;
+    }
+    .pricing-mobile-panels { display: none; }
+
+    /* Section 5: faq — Accordion of filled tiles */
+    .faq-section {
+      padding-block: clamp(44px, 5vw, 72px);
+    }
+    .faq-grid {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      column-gap: clamp(20px, 2.5vw, 40px);
+      align-items: start;
+    }
+    .faq-head {
+      grid-column: 1 / 5;
+      position: sticky;
+      top: 96px;
+    }
+    .faq-list {
+      grid-column: 5 / 13;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .faq-tile {
+      background: var(--surface);
+      color: var(--ink);
+      border-radius: var(--radius);
+      transition: background-color var(--t-ui) ease, color var(--t-ui) ease;
+    }
+    .faq-tile[open] {
+      background: var(--accent);
+      color: var(--accent-ink);
+    }
+    .faq-tile summary {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      min-height: 64px;
+      padding: 16px 24px;
+      font-size: var(--step-lead);
+      font-weight: 400;
+      line-height: 1.22;
+      cursor: pointer;
+    }
+    .faq-tile summary::-webkit-details-marker { display: none; }
+    .faq-plus {
+      position: relative;
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+    .faq-plus::before,
+    .faq-plus::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 0;
+      width: 16px;
+      height: 3px;
+      background: currentColor;
+      transform: translateY(-50%);
+      transition: transform var(--t-ui) var(--ease-out);
+    }
+    .faq-plus::after {
+      transform: translateY(-50%) rotate(90deg);
+    }
+    .faq-tile[open] .faq-plus::after {
+      transform: translateY(-50%) rotate(0deg);
+    }
+    .faq-answer {
+      padding: 0 24px 20px;
+      max-width: 56ch;
+      font-size: var(--step-body);
+      line-height: 1.45;
+      margin: 0;
+    }
+
+    /* Section 6: footer — A footer of tiles */
+    .tile-footer {
+      padding: clamp(32px, 4vw, 64px) var(--margin) clamp(20px, 3vw, 32px);
+      max-width: calc(var(--max-w) + var(--margin) * 2);
+      margin-inline: auto;
+    }
+    .footer-board {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .f-tile {
+      background: var(--surface);
+      color: var(--ink);
+      border-radius: var(--radius);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 224px;
+    }
+    .f-tile--statement { grid-column: 1 / 5; }
+    .f-tile--guides { grid-column: 5 / 8; }
+    .f-tile--clock { grid-column: 8 / 10; }
+    .f-tile--checkout { grid-column: 10 / 13; }
+    .f-tile--wordmark {
+      grid-column: 1 / 9;
+      min-height: 260px;
+      background: var(--ink);
+      color: var(--bg);
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+    .f-tile--cta {
+      grid-column: 9 / 13;
+      min-height: 260px;
+      background: var(--accent);
+      color: var(--accent-ink);
+      text-decoration: none;
+      border: 0;
+      font-family: var(--font-sans);
+      text-align: left;
+      cursor: pointer;
+      transition: background-color var(--t-hover) ease, transform var(--t-press) var(--ease-out);
+    }
+    .f-tile--cta:active { transform: scale(0.985); }
+    @media (hover: hover) and (pointer: fine) {
+      .f-tile--cta:hover { background: var(--accent-hi); }
+      .f-tile--cta:hover .f-cta-arrow { transform: translate(4px, -4px); }
+    }
+    .f-statement {
+      margin: 0;
+      font-size: var(--step-lead);
+      font-weight: 400;
+      line-height: 1.25;
+      max-width: 24ch;
+    }
+    .f-legal {
+      margin: 16px 0 0;
+      font-size: var(--step-small);
+      color: var(--muted);
+      line-height: 1.4;
+    }
+    .f-guides-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: var(--step-small);
+    }
+    .f-guides-list a {
+      color: var(--ink);
+      text-decoration: underline;
+      text-decoration-color: transparent;
+      text-underline-offset: 0.2em;
+      transition: text-decoration-color var(--t-hover) ease, color var(--t-hover) ease;
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .f-guides-list a:hover {
+        color: var(--accent);
+        text-decoration-color: var(--accent);
+      }
+    }
+    .f-meta-k {
+      font-size: var(--step-small);
+      color: var(--muted);
+    }
+    .f-meta-v {
+      font-size: var(--step-lead);
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+      margin-top: 4px;
+    }
+    .f-email-link {
+      color: var(--ink);
+      font-size: var(--step-body);
+      font-weight: 500;
+      text-decoration: underline;
+      text-underline-offset: 0.2em;
+      word-break: break-word;
+    }
+    .f-wordmark-big {
+      font-size: var(--step-display);
+      font-weight: 400;
+      letter-spacing: -0.03em;
+      line-height: 1;
+      color: var(--bg);
+    }
+    .f-cta-label {
+      font-size: var(--step-lead);
+      font-weight: 500;
+      line-height: 1.15;
+      max-width: 14ch;
+    }
+    .f-cta-arrow {
+      align-self: flex-end;
+      transition: transform var(--t-ui) var(--ease-out);
+    }
+
+    /* License Modal (data-ui overlay) */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(6, 8, 13, 0.78);
+      display: grid;
+      place-items: center;
+      z-index: 80;
+      padding: 20px;
+    }
+    .modal[data-ui] {
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid #2b3854;
+      border-radius: var(--radius);
+      max-width: 480px;
+      width: 100%;
+      padding: 24px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+    .modal[data-ui] h3 {
+      margin: 0 0 8px;
+      font-size: var(--step-lead);
+      font-weight: 500;
+    }
+    .modal[data-ui] p {
+      margin: 0 0 14px;
+      font-size: 15px;
+      color: var(--muted);
+    }
+    .modal[data-ui] input {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1px solid #2d3852;
+      border-radius: var(--radius);
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 15px;
+      margin-bottom: 10px;
+    }
+    .modal-msg {
+      font-size: 14px;
+      min-height: 22px;
+      margin-bottom: 12px;
+    }
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* Motion Layer (Strictly reduced-motion safe!) */
+    @media (prefers-reduced-motion: no-preference) {
+      .js .hero [data-line] {
+        transform: translateY(105%);
+        animation: load-line 820ms var(--ease-expo) forwards;
+        animation-delay: calc(80ms + var(--i) * var(--stagger-line));
+      }
+      .js .hero [data-load] {
+        opacity: 0;
+        transform: translateY(14px);
+        animation: load-rise 520ms var(--ease-out) forwards;
+        animation-delay: var(--d, 260ms);
+      }
+      .js [data-reveal] {
+        opacity: 0;
+        transform: translateY(20px);
+        transition: opacity 640ms var(--ease-out) var(--rd, 0ms), transform 760ms var(--ease-expo) var(--rd, 0ms);
+      }
+      .js [data-reveal].is-in {
+        opacity: 1;
+        transform: none;
+      }
+      .js [data-open-frag] {
+        opacity: 0;
+        clip-path: inset(0 0 14% 0);
+        transform: translateY(14px);
+        transition: opacity 600ms var(--ease-out), clip-path 780ms var(--ease-in-out), transform 780ms var(--ease-expo);
+      }
+      .js [data-open-frag].is-in {
+        opacity: 1;
+        clip-path: inset(0);
+        transform: none;
+      }
+    }
+    @supports (animation-timeline: view()) {
+      @media (prefers-reduced-motion: no-preference) {
+        .drift-card {
+          animation: gentle-drift linear both;
+          animation-timeline: view();
+          animation-range: entry 0% exit 100%;
+        }
+        @keyframes gentle-drift {
+          from { transform: translateY(-2.5%); }
+          to { transform: translateY(2.5%); }
+        }
+      }
+    }
+    @keyframes load-line { to { transform: none; } }
+    @keyframes load-rise { to { opacity: 1; transform: none; } }
+
+    /* Responsive: Tablet (<= 1024px) & Phone (<= 680px) */
+    @media (max-width: 1024px) {
+      .kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .proof-row { flex-direction: column; align-items: flex-start; gap: 18px; }
+      .proof-names {
+        width: 100%;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 16px 20px;
+      }
+      .workflow-aside { grid-column: 1 / 13; position: static; margin-bottom: 32px; }
+      .workflow-feed { grid-column: 1 / 13; gap: 36px; }
+      .exchange-response[data-ui] { margin-left: 0; max-width: none; }
+      .showcase-section { grid-template-columns: 1fr; min-height: auto; }
+      .showcase-input-wrap, .showcase-output-wrap { margin: 0; padding: 0; max-width: none; }
+      .split-head-right { text-align: left; order: -1; }
+      .faq-head { grid-column: 1 / 13; position: static; margin-bottom: 24px; }
+      .faq-list { grid-column: 1 / 13; }
+      .f-tile--statement { grid-column: 1 / 7; }
+      .f-tile--guides { grid-column: 7 / 13; }
+      .f-tile--clock { grid-column: 1 / 7; }
+      .f-tile--checkout { grid-column: 7 / 13; }
+      .f-tile--wordmark { grid-column: 1 / 13; min-height: 180px; }
+      .f-tile--cta { grid-column: 1 / 13; min-height: 180px; }
+    }
+
+    @media (max-width: 780px) {
+      .nav-links, .plan-indicator { display: none; }
+      .pricing-grid { display: block; }
+      .pricing-stage { display: none; }
+      .pricing-names { display: none; }
+      .pricing-mobile-panels { display: flex; flex-direction: column; gap: 18px; }
+      .m-plan {
+        background: transparent;
+        padding: 4px 0;
+      }
+      .m-plan__trigger {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        gap: 0.35em;
+        border: 0;
+        background: transparent;
+        color: var(--muted);
+        font-family: var(--font-sans);
+        font-size: var(--step-head);
+        font-weight: 400;
+        letter-spacing: -0.03em;
+        text-align: left;
+        padding: 0;
+        cursor: pointer;
+      }
+      .m-plan.is-open .m-plan__trigger {
+        color: var(--ink);
+      }
+      .m-plan__body {
+        display: none;
+        margin-top: 14px;
+        padding: 20px;
+        background: var(--surface);
+        border-radius: var(--radius);
+      }
+      .m-plan.is-open .m-plan__body { display: block; }
+      .m-plan__price {
+        font-size: var(--step-figure);
+        line-height: 0.95;
+        letter-spacing: -0.04em;
+        font-variant-numeric: tabular-nums;
+      }
+      .m-plan__body .btn { width: 100%; }
+    }
+
+    @media (max-width: 680px) {
+      .hero-chips-top { flex-direction: column; align-items: stretch; gap: 8px; }
+      .hero-chip--tilt-l[data-ui],
+      .hero-chip--tilt-r[data-ui],
+      .hero-chip--tilt-b[data-ui] { transform: none; width: 100%; }
+      .hero-title { font-size: clamp(2.4rem, 11vw, 3.2rem); max-width: 13ch; }
+      .hero-actions { width: 100%; }
+      .hero-actions .btn { flex: 1 1 auto; }
+      .kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      [data-ui] .form-grid { grid-template-columns: 1fr; }
+      [data-ui] .field.span-2 { grid-column: span 1; }
+      [data-ui] .wh-meta-grid { grid-template-columns: 1fr 1fr; }
+      [data-ui] .wh-cell:nth-child(2n) { border-right: none; }
+      [data-ui] .soc-sig-grid { grid-template-columns: 1fr; }
+      .wh347-sheet[data-ui] { padding: 12px; font-size: 11px; }
+      [data-ui] .soc-body { font-size: 10.5px; line-height: 1.36; }
+      [data-ui] .frag-grid-3 { grid-template-columns: 1fr; }
+      [data-ui] .sc-grid { grid-template-columns: 1fr; }
+
+      .proof-row { flex-direction: column; align-items: flex-start; gap: 18px; }
+      .proof-names {
+        width: 100%;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px 16px;
+      }
+      .proof-names li { font-size: var(--step-body); }
+
+      .faq-tile summary { padding: 18px 20px; min-height: 64px; font-size: var(--step-body); }
+      .faq-answer { padding: 0 20px 20px; font-size: var(--step-body); }
+
+      .footer-board { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+      .f-tile { padding: 18px; min-height: 152px; }
+      .f-tile--wordmark { order: 1; grid-column: 1 / 3; min-height: 128px; }
+      .f-tile--cta { order: 2; grid-column: 1 / 3; min-height: 148px; }
+      .f-tile--guides { order: 3; grid-column: 1 / 2; }
+      .f-tile--checkout { order: 4; grid-column: 2 / 3; }
+      .f-tile--clock { order: 5; grid-column: 1 / 2; }
+      .f-tile--statement { order: 6; grid-column: 2 / 3; }
+      .f-statement, .f-meta-v { font-size: var(--step-body); }
+      .f-wordmark-big { font-size: clamp(2.1rem, 10vw, 3rem); }
+    }
+
+    /* Official Landscape Federal Print Stylesheet */
+    @media print {
+      @page { size: landscape; margin: 0.35in; }
+      .site-header,
+      .hero-stage-head,
+      .drop-deck,
+      .proof-section,
+      .workflow-section,
+      .showcase-section,
+      .pricing-section,
+      .faq-section,
+      .tile-footer,
+      .modal-backdrop,
+      #tab-audit,
+      #tab-fringe,
+      #tab-project {
+        display: none !important;
+      }
+      #tab-preview { display: block !important; }
+      html, body {
+        background: #ffffff !important;
+        color: #000000 !important;
+      }
+      .wrap, .hero {
+        max-width: 100% !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+      .wh347-sheet[data-ui] {
+        border: 1.5px solid #0f172a !important;
+        page-break-after: always;
+        break-after: page;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .wh347-sheet[data-ui]:last-child {
+        page-break-after: auto;
+        break-after: auto;
+      }
+      body.free-mode .wh347-watermark {
+        display: flex !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+<body class="free-mode">
+  <header class="site-header">
+    <div class="wrap nav-bar">
+      <a href="#top" class="wordmark">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <rect x="2" y="2" width="20" height="20" rx="3" fill="#5a9bfc" />
+          <path d="M6.5 8.5H17.5M6.5 12H14.5M6.5 15.5H11.5" stroke="#0a0d14" stroke-width="2" stroke-linecap="square" />
+        </svg>
+        <span>WagePacket347</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a class="nav-link" href="#how-it-works">Workflow</a>
+        <a class="nav-link" href="#live-math">Live math</a>
+        <a class="nav-link" href="#pricing">Pricing</a>
+        <a class="nav-link" href="#faq">FAQ</a>
+      </nav>
+      <div class="nav-actions">
+        <span class="plan-indicator" id="planBadge">Free preview</span>
+        <button type="button" class="btn btn-accent" id="openLicenseBtn">Clean PDF Pass ($89)</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO: Controls on the sentence + Live performing Form WH-347 -->
+    <section class="hero wrap">
+      <div class="hero-stage-head">
+        <div class="hero-chips-top" data-load style="--d:240ms">
+          <button type="button" class="hero-chip hero-chip--tilt-l" id="heroAnnualChip" data-ui>
+            <span>
+              <span class="hero-chip__label">29 CFR 5.23 denominator</span>
+              <span class="hero-chip__val" id="heroAnnualChipVal">2,080 hrs · Col 6A $10.00/hr</span>
+            </span>
+            <span class="hero-chip__pill" id="heroAnnualChipTag">Toggle</span>
+          </button>
+
+          <button type="button" class="hero-chip hero-chip--tilt-r is-alert" id="heroAuditChip" data-ui>
+            <span>
+              <span class="hero-chip__label">Live DOL shortfall catch</span>
+              <span class="hero-chip__val" id="heroAuditChipVal">1 flagged · $151.80 exposure</span>
+            </span>
+            <span class="hero-chip__pill" id="heroAuditChipTag">Fix now</span>
+          </button>
+        </div>
+
+        <h1 class="hero-title lines">
+          <span class="line"><span data-line style="--i:0">Audit Form WH-347</span></span>
+          <span class="line"><span data-line style="--i:1">before you <span class="accent-word">sign</span></span></span>
+        </h1>
+
+        <div class="hero-subrow" data-load style="--d:340ms">
+          <p class="hero-lead">Convert Gusto, QuickBooks Online, and ADP CSVs into audited Jan 2025 DOL Form WH-347 PDFs inside browser memory with zero network uploads.</p>
+          <button type="button" class="hero-chip hero-chip--tilt-b" id="heroModeChip" data-ui>
+            <span>
+              <span class="hero-chip__label">Offline CSP lock</span>
+              <span class="hero-chip__val" id="heroModeChipVal">0 bytes sent · 5-worker crew</span>
+            </span>
+            <span class="hero-chip__pill" id="heroModeChipTag">No-Work</span>
+          </button>
+        </div>
+
+        <div class="hero-actions" data-load style="--d:420ms">
+          <button type="button" class="btn btn-accent" id="pickFileBtn">Drop or choose CSV</button>
+          <button type="button" class="btn" id="noWorkWeekBtn">Certify no-work week</button>
+          <input type="file" id="fileInput" accept=".csv,.tsv,.txt" class="hidden" />
+        </div>
+      </div>
+
+      <!-- LIVE PERFORMING WORKBENCH -->
+      <div class="workbench-shell" id="resultsSection">
+        <div class="drop-deck" id="dropzone" data-ui>
+          <div class="deck-top-row">
+            <div class="file-chips" id="fileChips"></div>
+            <div class="deck-controls" id="filesBar">
+              <button type="button" class="btn btn-compact" id="loadSampleBtn">Sample crew</button>
+              <button type="button" class="btn btn-compact" id="loadSavedBtn">Load profile</button>
+              <button type="button" class="btn btn-compact" id="clearBtn">Reset</button>
+            </div>
+          </div>
+
+          <div class="audit-bar ok" id="auditBanner">
+            <div>
+              <div class="audit-bar__title" id="auditBannerTitle">Davis-Bacon audit passed</div>
+              <div class="audit-bar__sub" id="auditBannerSub"></div>
+            </div>
+            <div id="auditBannerActions">
+              <button type="button" class="btn btn-danger btn-compact hidden" id="fixShortfallsBtn">Fix shortfalls to $0.00</button>
+            </div>
+          </div>
+
+          <div class="kpi-strip">
+            <div class="kpi-cell">
+              <div class="kpi-cell__label">Total crew hours</div>
+              <div class="kpi-cell__val" id="kpiHours">0.0 hrs</div>
+              <div class="kpi-cell__note" id="kpiHoursSub">0.0 ST + 0.0 OT</div>
+            </div>
+            <div class="kpi-cell">
+              <div class="kpi-cell__label">Gross wages earned</div>
+              <div class="kpi-cell__val" id="kpiGross">$0.00</div>
+              <div class="kpi-cell__note" id="kpiFringeNote">Col 6A credit: $0.00/hr</div>
+            </div>
+            <div class="kpi-cell">
+              <div class="kpi-cell__label">Net wages paid</div>
+              <div class="kpi-cell__val" id="kpiNet">$0.00</div>
+              <div class="kpi-cell__note" id="kpiDeductionsSub">Total deductions: $0.00</div>
+            </div>
+            <div class="kpi-cell ok" id="kpiExposureCard">
+              <div class="kpi-cell__label">DOL back-wage exposure</div>
+              <div class="kpi-cell__val" id="kpiExposure">$0.00</div>
+              <div class="kpi-cell__note" id="kpiExposureSub">0 workers flagged</div>
+            </div>
+          </div>
+
+          <div class="workspace-toolbar">
+            <div class="tabs" role="tablist">
+              <button type="button" class="tab active" data-tab="preview" role="tab">Form WH-347 (Pages 1 &amp; 2)</button>
+              <button type="button" class="tab" data-tab="audit" role="tab">Compliance audit</button>
+              <button type="button" class="tab" data-tab="fringe" role="tab">Fringe annualizer (29 CFR 5.23)</button>
+              <button type="button" class="tab" data-tab="project" role="tab">Project &amp; wage rates</button>
+            </div>
+            <div class="export-buttons">
+              <button type="button" class="btn btn-accent btn-compact" id="printPdfBtn">
+                Print WH-347 PDF <span class="tag-chip" id="pdfTag">Draft</span>
+              </button>
+              <button type="button" class="btn btn-compact" id="exportCsvBtn">
+                Audit CSV <span class="tag-chip" id="csvTag">Pro</span>
+              </button>
+              <button type="button" class="btn btn-compact" id="saveProfileBtn">
+                Save profile <span class="tag-chip" id="saveTag">Pro</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="empty-drop-prompt hidden" id="emptyDropPrompt" data-ui>
+          <p>Drop a Gusto, QuickBooks Online, or Generic CSV file here to rebuild Form WH-347 in local memory.</p>
+          <button type="button" class="btn btn-accent" id="reloadSampleEmptyBtn">Load 5-worker sample crew</button>
+        </div>
+
+        <!-- TAB 1: Official Paper Form WH-347 (Page 1 & Page 2 as independent data-ui sheets) -->
+        <div class="tab-panel" id="tab-preview">
+          <div class="wh347-stack">
+            <div class="wh347-sheet" id="wh347Page1" data-ui>
+              <div class="wh347-watermark"><div class="wh347-watermark-text">DRAFT PREVIEW | ACTIVATE $89 PROJECT PASS TO PRINT CLEAN OMB 1235-0008 PDF</div></div>
+              <div class="wh-top-bar">
+                <div>
+                  <div class="wh-agency">U.S. Department of Labor | Wage and Hour Division</div>
+                  <div class="wh-title">PAYROLL (Form WH-347)</div>
+                </div>
+                <div class="wh-omb">
+                  <div><strong>OMB Control No.:</strong> 1235-0008</div>
+                  <div><strong>Expires:</strong> 01/31/2028 | <strong>Rev. Jan 2025</strong></div>
+                  <div id="p1RoleFlags" style="margin-top:2px;"></div>
+                </div>
+              </div>
+
+              <div class="wh-meta-grid" id="p1MetaGrid"></div>
+
+              <div class="wh-table-wrap">
+                <table class="wh-table">
+                  <thead>
+                    <tr>
+                      <th rowspan="2">1A<br/>No.</th>
+                      <th rowspan="2">1B. Worker Name<br/>(Last, First, Middle)</th>
+                      <th rowspan="2">1C.<br/>ID (Last 4)</th>
+                      <th rowspan="2">1D. Work<br/>Classification</th>
+                      <th rowspan="2">1E.<br/>J/RA</th>
+                      <th rowspan="2">S/O</th>
+                      <th colspan="7">2. Hours Worked Each Day</th>
+                      <th rowspan="2">3.<br/>Total Hrs</th>
+                      <th rowspan="2">4. Rate<br/>of Pay</th>
+                      <th rowspan="2">5. Gross<br/>Earned</th>
+                      <th rowspan="2">6A. Fringe<br/>Credit/hr</th>
+                      <th rowspan="2">6B. Cash<br/>in Lieu/hr</th>
+                      <th colspan="5">7. Deductions</th>
+                      <th rowspan="2">8. Net<br/>Wages Paid</th>
+                    </tr>
+                    <tr>
+                      <th>M</th><th>T</th><th>W</th><th>T</th><th>F</th><th>S</th><th>S</th>
+                      <th>FICA</th><th>Fed</th><th>State</th><th>Other</th><th>Total</th>
+                    </tr>
+                  </thead>
+                  <tbody id="wh347Page1Tbody"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="wh347-sheet" id="wh347Page2" data-ui>
+              <div class="wh347-watermark"><div class="wh347-watermark-text">DRAFT PREVIEW | ACTIVATE $89 PROJECT PASS TO PRINT CLEAN OMB 1235-0008 PDF</div></div>
+              <div class="wh-top-bar">
+                <div>
+                  <div class="wh-agency">U.S. Department of Labor | Form WH-347 Page 2</div>
+                  <div class="wh-title">STATEMENT OF COMPLIANCE</div>
+                </div>
+                <div class="wh-omb">
+                  <div><strong>29 CFR 5.5(a)(3)(ii)</strong> | Copeland Act (40 U.S.C. 3145)</div>
+                  <div><strong>OMB Control No.:</strong> 1235-0008 (Exp. 01/31/2028)</div>
+                </div>
+              </div>
+              <div class="soc-body" id="wh347Page2Body"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 2: Compliance Audit Breakdown -->
+        <div class="tab-panel hidden" id="tab-audit">
+          <div class="dark-panel" data-ui>
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Worker</th>
+                  <th>Craft &amp; status</th>
+                  <th class="num">Req base</th>
+                  <th class="num">Req fringe</th>
+                  <th class="num">Col 6A</th>
+                  <th class="num">Req Col 6B</th>
+                  <th class="num">Paid ST</th>
+                  <th class="num">DOL 1.5x OT</th>
+                  <th class="num">Paid OT</th>
+                  <th class="num">Status</th>
+                  <th>Audit finding</th>
+                </tr>
+              </thead>
+              <tbody id="auditTbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- TAB 3: Bona Fide Fringe Annualizer -->
+        <div class="tab-panel hidden" id="tab-fringe">
+          <div class="dark-panel" data-ui>
+            <div class="form-grid" style="grid-template-columns: 240px 1fr; align-items: end;">
+              <div class="field">
+                <label for="annualizationHoursInput">Annualization hours (29 CFR 5.23)</label>
+                <input type="number" id="annualizationHoursInput" min="100" max="4000" step="10" value="2080" />
+              </div>
+              <div style="font-size:14px;color:var(--muted);padding-bottom:6px;">
+                Standard denominator is <strong style="color:var(--ink);">2,080</strong> hours/year. Computed <strong style="color:var(--accent);" id="fringeTotalLabel">$0.00/hr</strong> populates Column 6A on every worker row.
+              </div>
+            </div>
+
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Bona fide benefit plan</th>
+                  <th>Input period</th>
+                  <th class="num">Contribution ($)</th>
+                  <th class="num">Annualized ($)</th>
+                  <th class="num">Col 6A credit</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="fringePlansTbody"></tbody>
+            </table>
+            <div style="margin-top:14px;">
+              <button type="button" class="btn btn-compact" id="addFringePlanBtn">Add bona fide benefit plan</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 4: Project Header & Wage Determination -->
+        <div class="tab-panel hidden" id="tab-project">
+          <div class="dark-panel" data-ui>
+            <div class="toggle-row">
+              <label class="toggle-label"><input type="checkbox" id="chkFinalSubmission" /> Final submission</label>
+              <label class="toggle-label"><input type="checkbox" id="chkNoWorkPerformed" /> No work performed this week</label>
+            </div>
+            <div class="form-grid">
+              <div class="field">
+                <label for="inpContractorName">Contractor or subcontractor name</label>
+                <input type="text" id="inpContractorName" />
+              </div>
+              <div class="field span-2">
+                <label for="inpContractorAddress">Address</label>
+                <input type="text" id="inpContractorAddress" />
+              </div>
+              <div class="field">
+                <label for="inpRole">Contractor role</label>
+                <select id="inpRole">
+                  <option value="subcontractor">Subcontractor</option>
+                  <option value="prime">Prime Contractor</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="inpContractNo">Project or contract no.</label>
+                <input type="text" id="inpContractNo" />
+              </div>
+              <div class="field">
+                <label for="inpPayrollNo">Payroll no.</label>
+                <input type="text" id="inpPayrollNo" />
+              </div>
+              <div class="field span-2">
+                <label for="inpProjectLocation">Project and location</label>
+                <input type="text" id="inpProjectLocation" />
+              </div>
+              <div class="field">
+                <label for="inpWdNo">Wage determination no.</label>
+                <input type="text" id="inpWdNo" />
+              </div>
+              <div class="field">
+                <label for="inpWdRev">WD revision no.</label>
+                <input type="text" id="inpWdRev" />
+              </div>
+              <div class="field">
+                <label for="inpWeekStart">Period start date</label>
+                <input type="date" id="inpWeekStart" />
+              </div>
+              <div class="field">
+                <label for="inpWeekEnding">For week ending</label>
+                <input type="date" id="inpWeekEnding" />
+              </div>
+              <div class="field">
+                <label for="inpSignatoryName">Signatory officer name</label>
+                <input type="text" id="inpSignatoryName" />
+              </div>
+              <div class="field">
+                <label for="inpSignatoryTitle">Signatory title</label>
+                <input type="text" id="inpSignatoryTitle" />
+              </div>
+              <div class="field">
+                <label for="inpSignatureDate">Signature date</label>
+                <input type="date" id="inpSignatureDate" />
+              </div>
+            </div>
+
+            <div class="subhead-row">
+              <h3>Wage determination classification rates</h3>
+              <button type="button" class="btn btn-compact" id="addWdBtn">Add classification</button>
+            </div>
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Work classification</th>
+                  <th class="num">Journeyworker base ($/hr)</th>
+                  <th class="num">Required fringe ($/hr)</th>
+                  <th class="num">RA base %</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="wdTbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 1: PROOF (One quiet logo row) -->
+    <section class="proof-section wrap" aria-label="Supported payroll exports and federal rules">
+      <div class="proof-row">
+        <p class="proof-intro" data-reveal>Built for exports from</p>
+        <ul class="proof-names">
+          <li data-reveal style="--rd:40ms">Gusto</li>
+          <li data-reveal style="--rd:90ms">QuickBooks Online</li>
+          <li data-reveal style="--rd:140ms">ADP Run</li>
+          <li data-reveal style="--rd:190ms">OMB 1235-0008</li>
+          <li data-reveal style="--rd:240ms">29 CFR 5.23</li>
+          <li data-reveal style="--rd:290ms">Davis-Bacon</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- SECTION 2: HOW IT WORKS (Call and response column) -->
+    <section class="workflow-section wrap" id="how-it-works">
+      <div class="workflow-grid">
+        <div class="workflow-aside">
+          <h2 class="section-heading" data-reveal>From CSV to federal proof</h2>
+          <p data-reveal style="--rd:90ms">Three browser-local passes parse raw exports, annualize bona fide fringe credits, and flag wage determination shortfalls before signature.</p>
+        </div>
+
+        <div class="workflow-feed">
+          <div class="exchange">
+            <p class="exchange-lead" data-reveal>First, drop your weekly Gusto, QuickBooks Online, or ADP CSV.</p>
+            <div class="exchange-call" data-reveal style="--rd:70ms">
+              <div class="exchange-call-bar">
+                <span>Raw Gusto Payroll Journal row</span>
+                <button type="button" class="btn btn-compact" id="copySampleCsvBtn">Copy sample CSV</button>
+              </div>
+              <pre><code>Gusto Payroll Journal - Period 2026-11-30 to 2026-12-06
+Employee Name,Last 4 ID,Classification,J/RA,Regular Hours,Overtime Hours,Base Hourly Rate,Cash Fringe Rate,OT Rate Paid
+Devon Morales,3104,Laborer,J,40.0,4.0,36.00,5.00,59.00</code></pre>
+            </div>
+            <div class="exchange-response" id="wfResp1" data-ui data-open-frag>
+              <div class="frag-head">
+                <span>Parser &amp; header detector</span>
+                <span class="frag-badge" id="wfFormatBadge">GUSTO · Row 2 header</span>
+              </div>
+              <div class="frag-rows">
+                <div class="frag-row">
+                  <span>Preamble skipped automatically</span>
+                  <span class="frag-row-muted">Row 1 report title ignored</span>
+                </div>
+                <div class="frag-row">
+                  <span>Worker columns mapped</span>
+                  <span class="frag-row-muted" id="wfWorkersCount">5 workers · 206.0 total hrs</span>
+                </div>
+                <div class="frag-row">
+                  <span>Network egress check</span>
+                  <span class="frag-badge is-ok">0 bytes sent (CSP locked)</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="exchange">
+            <p class="exchange-lead" data-reveal>Then annualize employer fringe plans under 29 CFR 5.23.</p>
+            <div class="exchange-call" data-reveal style="--rd:70ms">
+              <div class="exchange-call-bar">
+                <span>Bona fide annual plan contributions</span>
+                <button type="button" class="btn btn-compact" id="jumpFringeBtn">Open annualizer</button>
+              </div>
+              <pre><code>Health $11,440 + Pension $5,200 + PTO $3,120 + JATC $1,040
+= $20,800.00 / 2,080 annualization hours = $10.00/hr Col 6A</code></pre>
+            </div>
+            <div class="exchange-response" id="wfResp2" data-ui data-open-frag>
+              <div class="frag-head">
+                <span>Live Column 6A credit output</span>
+                <span class="frag-badge" id="wfCol6ABadge">$10.00/hr credit</span>
+              </div>
+              <div class="frag-rows" id="wfFringeRows">
+                <div class="frag-row"><span>Health &amp; Welfare</span><span>$5.50/hr</span></div>
+                <div class="frag-row"><span>Pension / 401(k) Match</span><span>$2.50/hr</span></div>
+                <div class="frag-row"><span>Vacation + JATC Training</span><span>$2.00/hr</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="exchange">
+            <p class="exchange-lead" data-reveal>Finally, resolve shortfalls and print both federal pages.</p>
+            <div class="exchange-call" data-reveal style="--rd:70ms">
+              <div class="exchange-call-bar">
+                <span>Wage Determination CA20260022 Mod 4 check</span>
+                <button type="button" class="btn btn-compact" id="jumpAuditBtn">Inspect audit tab</button>
+              </div>
+              <pre><code>Laborer J required: $36.00 base + $18.45 fringe ($10.00 Col 6A + $8.45 Col 6B)
+DOL 1.5x OT rule: (1.5 * $36.00) + $8.45 Col 6B = $62.45/hr</code></pre>
+            </div>
+            <div class="exchange-response exchange-response--wide" id="wfResp3" data-ui data-open-frag>
+              <div class="frag-head">
+                <span>Worker #3 audit catch &amp; one-click remedy</span>
+                <span class="frag-badge is-bad" id="wfExposureBadge">$151.80 exposure</span>
+              </div>
+              <div class="frag-grid-3">
+                <div class="frag-stat">
+                  <div class="frag-stat-k">Paid Col 6B cash</div>
+                  <div class="frag-stat-v" id="wfPaid6B">$5.00/hr</div>
+                </div>
+                <div class="frag-stat">
+                  <div class="frag-stat-k">Required Col 6B cash</div>
+                  <div class="frag-stat-v" id="wfReq6B">$8.45/hr</div>
+                </div>
+                <div class="frag-stat">
+                  <div class="frag-stat-k">Weekly back-wage risk</div>
+                  <div class="frag-stat-v" id="wfRiskVal">$151.80</div>
+                </div>
+              </div>
+              <div class="frag-head">
+                <span class="frag-row-muted" id="wfRemedyNote">Applies exact Col 6B and DOL 1.5x OT rates directly to Page 1 and Page 2.</span>
+                <button type="button" class="btn btn-accent btn-compact" id="wfFixBtn">Apply Col 6B remedy</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: SHOWCASE (Input half, output half) -->
+    <section class="showcase-section" id="live-math" aria-label="Live payroll row calculator">
+      <div class="showcase-half showcase-half--dark">
+        <div class="showcase-input-wrap" data-reveal>
+          <p class="showcase-prompt">Edit the raw Gusto worker row to watch DOL math recalculate</p>
+          <label for="liveShowcaseInput" class="sr-only">Editable Gusto CSV worker row</label>
+          <textarea id="liveShowcaseInput" class="showcase-textarea code-input" spellcheck="false">Devon Morales, 3104, Laborer, J, 40.0, 4.0, 36.00, 5.00, 59.00</textarea>
+          <div class="showcase-presets">
+            <button type="button" class="btn btn-compact" data-preset="trap">Reset $151.80 trap</button>
+            <button type="button" class="btn btn-compact" data-preset="fixed">Fix Col 6B to $8.45</button>
+            <button type="button" class="btn btn-compact" data-preset="electrician">Electrician J</button>
+            <button type="button" class="btn btn-compact" data-preset="apprentice">Apprentice RA 65%</button>
+          </div>
+          <p class="showcase-note">Columns: Name, Last 4 ID, Classification, J/RA, ST hrs, OT hrs, Base rate, Cash fringe paid, OT rate paid.</p>
+        </div>
+        <h2 class="split-head-left" data-reveal>Raw payroll</h2>
+      </div>
+
+      <div class="showcase-half showcase-half--light">
+        <div class="showcase-output-wrap">
+          <div class="showcase-card drift-card" id="showcaseOutputCard" data-ui data-open-frag>
+            <div class="sc-head">
+              <div>
+                <div class="sc-name" id="scName">Morales, Devon</div>
+                <div class="sc-craft" id="scCraft">Laborer | J | 40.0 ST + 4.0 OT (44.0 hrs)</div>
+              </div>
+              <span class="sc-status bad" id="scStatus">Short $151.80</span>
+            </div>
+
+            <div class="sc-grid">
+              <div class="sc-box">
+                <div class="sc-box-k">Required base + fringe</div>
+                <div class="sc-box-v" id="scReqPkg">$36.00 + $18.45</div>
+              </div>
+              <div class="sc-box">
+                <div class="sc-box-k">Col 6A credit / Col 6B req</div>
+                <div class="sc-box-v" id="scSplit">$10.00 / $8.45</div>
+              </div>
+              <div class="sc-box">
+                <div class="sc-box-k">Paid cash ST (Base + 6B)</div>
+                <div class="sc-box-v" id="scPaidSt">$41.00/hr</div>
+              </div>
+              <div class="sc-box">
+                <div class="sc-box-k">Required DOL 1.5x OT</div>
+                <div class="sc-box-v" id="scDolOt">$62.45/hr</div>
+              </div>
+            </div>
+
+            <div class="sc-formula" id="scFormula">
+              DOL 1.5x OT excludes fringe: (1.5 x $36.00 base) + $8.45 Col 6B = $62.45/hr required vs $59.00/hr paid.
+            </div>
+
+            <div class="sc-exposure bad" id="scExposureBar">
+              <span>Weekly back-wage liability</span>
+              <span id="scExposureVal">$151.80</span>
+            </div>
+          </div>
+        </div>
+        <div class="split-head-right" aria-hidden="true" data-reveal>federal proof</div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: PRICING (Plan names, one live figure) -->
+    <section class="pricing-section wrap" id="pricing">
+      <div class="pricing-grid">
+        <div class="pricing-names" role="tablist" aria-label="WagePacket347 plans">
+          <button type="button" class="plan-btn" data-plan="free" role="tab" aria-selected="false" data-reveal>Free Preview</button>
+          <button type="button" class="plan-btn is-active" data-plan="project" role="tab" aria-selected="true" data-reveal style="--rd:70ms">Project Pass</button>
+          <button type="button" class="plan-btn" data-plan="bookkeeper" role="tab" aria-selected="false" data-reveal style="--rd:140ms">Bookkeeper Pass</button>
+        </div>
+
+        <div class="pricing-stage" id="pricingStage" data-reveal style="--rd:120ms">
+          <h2 class="pricing-stage__heading" id="pricingPlanTitle">Project Pass</h2>
+          <div class="pricing-figure-row">
+            <span class="pricing-figure" id="pricingFigure">$89</span>
+            <span class="pricing-period" id="pricingPeriod">one-time, single company</span>
+          </div>
+          <p class="pricing-copy" id="pricingCopy">Print clean, unwatermarked Jan 2025 OMB 1235-0008 Page 1 and Page 2 PDFs for one contractor. Includes Gusto, QuickBooks Online, and ADP parsing, 29 CFR 5.23 fringe annualization, audit backup CSV export, and saved local profiles without recurring monthly portal fees.</p>
+          <div>
+            <button type="button" class="btn btn-accent" id="pricingActionBtn">Activate Project Pass ($89)</button>
+          </div>
+        </div>
+
+        <!-- Phone accordion equivalent of Plan names, one live figure -->
+        <div class="pricing-mobile-panels" id="pricingMobilePanels">
+          <div class="m-plan" data-mplan="free">
+            <button type="button" class="m-plan__trigger">Free Preview</button>
+            <div class="m-plan__body">
+              <div class="m-plan__price">$0</div>
+              <p class="pricing-copy">Audit unlimited Gusto, QuickBooks Online, and ADP CSVs locally and print draft-watermarked OMB 1235-0008 previews with full 29 CFR 5.23 fringe and DOL 1.5x OT checks.</p>
+              <button type="button" class="btn" data-mplan-action="free">Audit a CSV free</button>
+            </div>
+          </div>
+          <div class="m-plan is-open" data-mplan="project">
+            <button type="button" class="m-plan__trigger">Project Pass</button>
+            <div class="m-plan__body">
+              <div class="m-plan__price">$89</div>
+              <p class="pricing-copy">Clean unwatermarked Jan 2025 WH-347 Page 1 and Page 2 PDFs, backup CSV export, and saved local contractor profiles for one company. One-time payment instead of $499 to $4,995 legacy stacks.</p>
+              <button type="button" class="btn btn-accent" data-mplan-action="project">Activate Project Pass ($89)</button>
+            </div>
+          </div>
+          <div class="m-plan" data-mplan="bookkeeper">
+            <button type="button" class="m-plan__trigger">Bookkeeper Pass</button>
+            <div class="m-plan__body">
+              <div class="m-plan__price">$149</div>
+              <p class="pricing-copy">Unlimited client contractors, multi-EIN local project presets, commercial filing rights, and clean OMB 1235-0008 PDF and CSV outputs across every federal contract you manage.</p>
+              <button type="button" class="btn btn-accent" data-mplan-action="bookkeeper">Activate Bookkeeper Pass ($149)</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: FAQ (Accordion of filled tiles) -->
+    <section class="faq-section wrap" id="faq">
+      <div class="faq-grid">
+        <div class="faq-head">
+          <h2 class="section-heading" data-reveal>Common questions</h2>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-tile" name="wp347-faq" open data-reveal>
+            <summary>
+              <span>Does any employee SSN or wage data leave my browser?</span>
+              <span class="faq-plus" aria-hidden="true"></span>
+            </summary>
+            <p class="faq-answer">No. The page ships with a Content-Security-Policy header set to connect-src none. CSV parsing, 29 CFR 5.23 annualization, and Form WH-347 PDF printing execute strictly in local browser memory. Disconnect Wi-Fi after loading to verify zero outbound requests.</p>
+          </details>
+
+          <details class="faq-tile" name="wp347-faq" data-reveal style="--rd:45ms">
+            <summary>
+              <span>Does this match Jan 2025 Form WH-347 and Gusto or QBO CSVs?</span>
+              <span class="faq-plus" aria-hidden="true"></span>
+            </summary>
+            <p class="faq-answer">Yes. Both pages implement OMB Control No. 1235-0008 (Rev. Jan 2025, expires 01/31/2028) including Prime/Sub/Final/No-Work flags, last-4 ID, J/RA percentages, and Column 6A/6B splits. Gusto Payroll Journal CSVs (with preamble rows), QuickBooks Online, ADP Run, and generic sheets parse directly on drop.</p>
+          </details>
+
+          <details class="faq-tile" name="wp347-faq" data-reveal style="--rd:90ms">
+            <summary>
+              <span>How does WagePacket347 calculate Davis-Bacon 1.5x overtime?</span>
+              <span class="faq-plus" aria-hidden="true"></span>
+            </summary>
+            <p class="faq-answer">Federal Davis-Bacon rules require 1.5x on the basic hourly rate only, never on the fringe obligation. WagePacket347 multiplies the Wage Determination base rate by 1.5 and adds the exact Column 6B cash fringe in lieu on top, preventing overpayments and underpayments alike.</p>
+          </details>
+
+          <details class="faq-tile" name="wp347-faq" data-reveal style="--rd:135ms">
+            <summary>
+              <span>How does the 29 CFR 5.23 fringe annualizer compute Column 6A?</span>
+              <span class="faq-plus" aria-hidden="true"></span>
+            </summary>
+            <p class="faq-answer">Enter your annual or monthly employer contributions for Health, Pension/401(k), PTO, and JATC training funds. The engine divides total annual employer cost by 2,080 hours (or your custom annualization denominator) to compute the exact hourly Column 6A credit and automatically deduct it from required fringe.</p>
+          </details>
+
+          <details class="faq-tile" name="wp347-faq" data-reveal style="--rd:180ms">
+            <summary>
+              <span>How do I file a No Work Performed week?</span>
+              <span class="faq-plus" aria-hidden="true"></span>
+            </summary>
+            <p class="faq-answer">Click Certify no-work week in the hero or toggle the checkbox in the Project tab. WagePacket347 stamps the official zero-hours notice across Page 1, sets project wages to $0.00, and updates Page 2 Statement of Compliance remarks automatically.</p>
+          </details>
+
+          <details class="faq-tile" name="wp347-faq" data-reveal style="--rd:225ms">
+            <summary>
+              <span>Why pay $89 once instead of a recurring certified payroll portal?</span>
+              <span class="faq-plus" aria-hidden="true"></span>
+            </summary>
+            <p class="faq-answer">Legacy payroll add-ons charge $499 to $4,995 per year plus per-report fees and require uploading employee PII to cloud servers. Because WagePacket347 runs entirely in your browser with zero server hosting cost per run, you pay $89 once for your company or $149 once for unlimited bookkeeper clients.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- SECTION 6: FOOTER (A footer of tiles) -->
+  <footer class="tile-footer">
+    <div class="footer-board">
+      <div class="f-tile f-tile--statement" data-reveal>
+        <p class="f-statement">Offline Jan 2025 Form WH-347 certified payroll.</p>
+        <p class="f-legal">Zero telemetry, zero cloud storage. Legal certification occurs when your authorized corporate officer signs Page 2 under 18 U.S.C. 1001.</p>
+      </div>
+
+      <nav class="f-tile f-tile--guides" aria-label="Davis-Bacon and WH-347 Guides" data-reveal style="--rd:60ms">
+        <span class="f-meta-k">Compliance guides</span>
+        <ul class="f-guides-list">
+          <li><a href="guides/gusto-to-wh347-certified-payroll.html">Gusto to WH-347</a></li>
+          <li><a href="guides/quickbooks-online-wh347-omb-1235-0008.html">QuickBooks Online to WH-347</a></li>
+          <li><a href="guides/davis-bacon-fringe-annualization-calculator.html">29 CFR 5.23 Fringe Annualization</a></li>
+          <li><a href="guides/2025-2026-dol-wh347-form-changes.html">2025-2026 WH-347 Changes</a></li>
+          <li><a href="guides/points-north-certified-payroll-alternative.html">Points North Alternative</a></li>
+          <li><a href="guides/davis-bacon-overtime-rate-excluding-fringe.html">1.5x OT Excluding Fringe</a></li>
+        </ul>
+      </nav>
+
+      <div class="f-tile f-tile--clock" data-reveal style="--rd:120ms">
+        <div>
+          <div class="f-meta-k">Runtime location</div>
+          <div class="f-meta-v">Browser RAM</div>
+        </div>
+        <div>
+          <div class="f-meta-k">Local clock</div>
+          <div class="f-meta-v" id="footerLocalTime">12:00 PM</div>
+        </div>
+      </div>
+
+      <div class="f-tile f-tile--checkout" data-reveal style="--rd:180ms">
+        <div>
+          <div class="f-meta-k">Merchant of Record</div>
+          <div class="f-meta-v">Polar.sh</div>
+        </div>
+        <div>
+          <div class="f-meta-k">Demo activation key</div>
+          <a href="#pricing" class="f-email-link" id="footerDemoTrigger">WP347-PRO-2026-DEMO</a>
+        </div>
+      </div>
+
+      <div class="f-tile f-tile--wordmark" data-reveal style="--rd:100ms">
+        <span class="f-wordmark-big">WagePacket347</span>
+      </div>
+
+      <button type="button" class="f-tile f-tile--cta" id="footerCtaTile" data-reveal style="--rd:160ms">
+        <span class="f-cta-label">Activate clean PDF pass</span>
+        <svg class="f-cta-arrow" width="52" height="52" viewBox="0 0 52 52" fill="none" aria-hidden="true">
+          <path d="M12 40L40 12M40 12H16M40 12V36" stroke="#0a0d14" stroke-width="4" stroke-linecap="square" stroke-linejoin="miter" />
+        </svg>
+      </button>
+    </div>
+  </footer>
+
+  <!-- LICENSE MODAL -->
+  <div class="modal-backdrop hidden" id="licenseModal" role="dialog" aria-modal="true" aria-labelledby="licenseModalTitle">
+    <div class="modal" data-ui>
+      <h3 id="licenseModalTitle">Activate Clean OMB 1235-0008 PDFs</h3>
+      <p>Enter your Polar.sh license key to remove the Draft Preview watermark and enable clean Page 1 &amp; Page 2 PDF printing, audit CSV backups, and local profile storage. Local demo key: <code>WP347-PRO-2026-DEMO</code></p>
+      <label for="licenseInput" class="sr-only">License key</label>
+      <input type="text" id="licenseInput" placeholder="WP347-PRO-XXXX-XXXX" />
+      <div class="modal-msg" id="licenseMsg"></div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-compact" id="closeModalBtn">Close</button>
+        <a href="https://polar.sh" target="_blank" rel="noopener noreferrer" class="btn btn-compact">
+          <span>Buy pass ($89 / $149)</span>
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M4 12L12 4M12 4H5.5M12 4V10.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" />
+          </svg>
+        </a>
+        <button type="button" class="btn btn-accent btn-compact" id="activateKeyBtn">Activate key</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="core/wh347_engine.js"></script>
+  <script src="core/sample_crew.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
