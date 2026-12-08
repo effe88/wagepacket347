@@ -3,10 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src 'self' data:; connect-src 'none';" />
-  <title>Davis-Bacon Fringe Annualization Calculator &amp; 29 CFR 5.23 Rules (2,080-Hr Formula)</title>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'none';" />
+  <title>Davis-Bacon Fringe Annualization Calculator (29 CFR 5.23) | WagePacket347</title>
   <meta name="description" content="Learn exact 29 CFR 5.23–5.32 Davis-Bacon fringe benefit annualization math using the 2,080-hour rule to compute Form WH-347 Column 6A credits and Column 6B cash-in-lieu." />
   <link rel="canonical" href="https://effe88.github.io/wagepacket347/guides/davis-bacon-fringe-annualization-calculator.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Davis-Bacon Fringe Annualization Calculator (29 CFR 5.23) | WagePacket347" />
+  <meta property="og:description" content="Learn exact 29 CFR 5.23–5.32 Davis-Bacon fringe benefit annualization math using the 2,080-hour rule to compute Form WH-347 Column 6A credits and Column 6B cash-in-lieu." />
+  <meta property="og:url" content="https://effe88.github.io/wagepacket347/guides/davis-bacon-fringe-annualization-calculator.html" />
+  <link rel="preload" href="../fonts/clash_0.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="../fonts/clash_1.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../fonts.css" />
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -79,25 +86,58 @@
   </script>
   <style>
     :root {
-      --bg: #faf9f6;
-      --surface: #ffffff;
-      --surface-alt: #f3f1eb;
-      --ink: #111317;
-      --muted: #585e6a;
-      --line: #e2dfd6;
-      --line-strong: #c9c4b8;
-      --emerald: #0f766e;
-      --emerald-bg: #ecfdf5;
-      --emerald-border: #a7f3d0;
-      --danger: #b91c1c;
-      --danger-bg: #fef2f2;
-      --danger-border: #fecaca;
-      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
-      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      --radius: 10px;
+      --bg: #0a0d14;
+      --bg-deep: #06080d;
+      --surface: #131824;
+      --surface-hi: #1b2233;
+      --ink: #e9edf3;
+      --muted: #8891a1;
+      --line: #232c40;
+      --line-strong: #2d3852;
+      --accent: #5a9bfc;
+      --accent-hi: #7cb1ff;
+      --accent-ink: #0a0d14;
+      --paper-ground: #edf1f7;
+      --paper: #ffffff;
+      --paper-ink: #0f172a;
+      --paper-muted: #475569;
+      --paper-line: #cbd5e1;
+      --ok-bg: #0d2621;
+      --ok-ink: #6ee7b7;
+      --ok-border: #115e59;
+      --bad-bg: #2a1216;
+      --bad-ink: #fca5a5;
+      --bad-border: #7f1d1d;
+
+      --font-sans: 'Clash Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      --radius: 4px;
+      --margin: clamp(20px, 4vw, 56px);
+      --max-w: 1120px;
+
+      --step-small: 0.875rem;
+      --step-body: 1.0625rem;
+      --step-lead: 1.25rem;
+      --step-head: clamp(1.45rem, 1.1rem + 1.2vw, 2rem);
+      --step-display: clamp(2.1rem, 1.35rem + 2.8vw, 3.35rem);
     }
-    * { box-sizing: border-box; }
-    html, body {
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    ::selection {
+      background: var(--accent);
+      color: var(--accent-ink);
+    }
+
+    html {
+      background: var(--bg);
+      color: var(--ink);
+      scroll-behavior: smooth;
+      scrollbar-color: #273147 var(--bg);
+      scrollbar-width: thin;
+    }
+
+    body {
       margin: 0;
       width: 100%;
       max-width: 100%;
@@ -105,213 +145,601 @@
       background: var(--bg);
       color: var(--ink);
       font-family: var(--font-sans);
-      font-size: 15px;
-      line-height: 1.62;
+      font-size: var(--step-body);
+      font-weight: 400;
+      line-height: 1.55;
       -webkit-font-smoothing: antialiased;
     }
-    .container { width: 100%; max-width: 1040px; margin: 0 auto; padding: 0 20px; }
-    @media (max-width: 520px) { .container { padding: 0 14px; } }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    .tabular { font-variant-numeric: tabular-nums; }
+
+    .wrap {
+      width: 100%;
+      max-width: calc(var(--max-w) + var(--margin) * 2);
+      margin-inline: auto;
+      padding-inline: var(--margin);
+    }
+
     code {
       font-family: var(--font-mono);
-      font-size: 0.9em;
-      background: var(--surface-alt);
-      border: 1px solid var(--line);
-      padding: 1px 5px;
-      border-radius: 5px;
+      font-size: 0.88em;
+      font-variant-numeric: tabular-nums;
+      background: var(--surface-hi);
+      border: 1px solid var(--line-strong);
+      color: var(--ink);
+      padding: 1px 6px;
+      border-radius: 3px;
     }
-    a { color: var(--emerald); font-weight: 600; text-decoration: none; }
-    a:hover { text-decoration: underline; }
 
-    header {
-      position: sticky; top: 0; z-index: 30;
-      background: rgba(250, 249, 246, 0.94);
-      backdrop-filter: blur(8px);
+    a {
+      color: var(--accent-hi);
+      font-weight: 500;
+      text-decoration: underline;
+      text-decoration-color: rgba(124, 177, 255, 0.4);
+      text-underline-offset: 0.22em;
+      text-decoration-thickness: 1.5px;
+      transition: color 180ms ease, text-decoration-color 180ms ease;
+    }
+    @media (hover: hover) and (pointer: fine) {
+      a:hover {
+        color: #ffffff;
+        text-decoration-color: var(--accent);
+      }
+    }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(10, 13, 20, 0.94);
+      backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--line);
     }
-    .nav {
-      display: flex; align-items: center; justify-content: space-between;
-      gap: 12px; padding: 12px 0; flex-wrap: wrap;
+    .nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 72px;
+      padding-block: 12px;
+      flex-wrap: wrap;
     }
-    .brand {
-      display: flex; align-items: center; gap: 10px;
-      font-weight: 700; font-size: 16px; letter-spacing: -0.02em;
+    .wordmark {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 1.125rem;
+      font-weight: 500;
+      letter-spacing: -0.02em;
     }
-    .brand-mark {
-      width: 30px; height: 30px; border-radius: 7px;
-      background: var(--ink); color: #fff;
-      display: grid; place-items: center; font-family: var(--font-mono);
-      font-size: 12px; font-weight: 700;
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
     }
-    .brand-sub {
-      font-size: 11px; color: var(--muted); font-weight: 500;
-      border-left: 1px solid var(--line-strong); padding-left: 10px;
+    .nav-link {
+      color: var(--muted);
+      text-decoration: underline;
+      text-decoration-color: transparent;
+      text-underline-offset: 0.25em;
+      text-decoration-thickness: 2px;
+      font-size: var(--step-small);
+      font-weight: 500;
     }
-    .nav-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    @media (hover: hover) and (pointer: fine) {
+      .nav-link:hover {
+        color: var(--ink);
+        text-decoration-color: var(--accent);
+      }
+    }
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
     .pill-offline {
-      display: inline-flex; align-items: center; gap: 7px;
-      padding: 5px 10px; border-radius: 999px;
-      background: var(--emerald-bg); color: var(--emerald);
-      border: 1px solid var(--emerald-border);
-      font-size: 12px; font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      min-height: 36px;
+      padding: 0 12px;
+      border-radius: var(--radius);
+      background: var(--ok-bg);
+      color: var(--ok-ink);
+      border: 1px solid var(--ok-border);
+      font-size: 0.8125rem;
+      font-weight: 500;
+      white-space: nowrap;
     }
-    .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--emerald); }
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--ok-ink);
+      flex-shrink: 0;
+    }
 
+    /* Buttons */
     .btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-      padding: 9px 15px; border-radius: 8px; font-size: 13.5px; font-weight: 600;
-      border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink);
-      cursor: pointer; text-decoration: none; transition: background 0.15s, border-color 0.15s;
-    }
-    .btn:hover { background: var(--surface-alt); border-color: var(--ink); text-decoration: none; }
-    .btn-primary { background: var(--ink); color: #fff; border-color: var(--ink); }
-    .btn-primary:hover { background: #262b33; color: #fff; }
-    .btn-emerald { background: var(--emerald); color: #fff; border-color: var(--emerald); }
-    .btn-emerald:hover { background: #0b5d56; color: #fff; }
-    .btn-sm { padding: 6px 11px; font-size: 12px; }
-
-    .breadcrumbs {
-      padding: 18px 0 6px; font-size: 12.5px; color: var(--muted);
-      display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
-    }
-    .hero { padding: 10px 0 20px; border-bottom: 1px solid var(--line); }
-    .eyebrow {
-      font-size: 11.5px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
-      color: var(--emerald); margin-bottom: 6px;
-    }
-    h1 {
-      margin: 0 0 10px; font-size: clamp(25px, 3.4vw, 36px);
-      line-height: 1.15; letter-spacing: -0.03em; max-width: 880px;
-    }
-    .subtitle { margin: 0 0 14px; color: var(--muted); font-size: 15.5px; max-width: 820px; }
-    .meta-line {
-      font-size: 12px; color: var(--muted); display: flex; gap: 14px; flex-wrap: wrap;
-      margin-bottom: 16px;
-    }
-    .cta-row { display: flex; gap: 10px; flex-wrap: wrap; }
-
-    .quick-card {
-      margin: 22px 0;
-      background: var(--surface);
-      border: 1.5px solid var(--ink);
-      border-radius: 12px;
-      padding: 18px 20px;
-    }
-    .quick-card .eyebrow { margin-bottom: 4px; }
-    .quick-card p { margin: 0; }
-
-    .guide-section { margin: 28px 0; }
-    .guide-section h2 {
-      margin: 0 0 10px; font-size: 21px; letter-spacing: -0.02em;
-      padding-bottom: 6px; border-bottom: 1px solid var(--line);
-    }
-    .guide-section p { margin: 0 0 12px; }
-    .guide-steps {
-      margin: 10px 0 16px; padding-left: 22px;
-    }
-    .guide-steps li { margin-bottom: 9px; }
-
-    .table-wrap {
-      overflow-x: auto; margin: 14px 0 18px;
-      background: var(--surface); border: 1px solid var(--line); border-radius: 10px;
-    }
-    table.data-table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
-    table.data-table th {
-      text-align: left; font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em;
-      color: var(--muted); padding: 10px 12px; border-bottom: 1px solid var(--line);
-      background: var(--surface-alt);
-    }
-    table.data-table td {
-      padding: 10px 12px; border-bottom: 1px solid #efede7; vertical-align: top;
-    }
-    table.data-table tr:last-child td { border-bottom: none; }
-
-    .audit-banner {
-      display: flex; align-items: flex-start; justify-content: space-between; gap: 12px;
-      padding: 14px 16px; border-radius: 10px; margin: 16px 0;
-    }
-    .audit-banner.ok {
-      background: var(--emerald-bg); border: 1px solid var(--emerald-border); color: var(--emerald);
-    }
-    .audit-banner.alert {
-      background: var(--danger-bg); border: 1.5px solid var(--danger); color: var(--danger);
-    }
-    .audit-banner-title { font-size: 13.5px; font-weight: 800; letter-spacing: -0.01em; }
-    .audit-banner-sub { font-size: 13.5px; color: var(--ink); margin-top: 4px; }
-    .audit-banner-sub p { margin: 0; }
-
-    .cta-box {
-      margin: 30px 0;
-      background: var(--surface);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 0 20px;
       border: 1px solid var(--line-strong);
-      border-radius: 12px;
-      padding: 20px;
-      display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+      border-radius: var(--radius);
+      background: var(--surface);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: var(--step-small);
+      font-weight: 500;
+      line-height: 1;
+      text-decoration: none;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: transform 140ms cubic-bezier(0.22, 1, 0.36, 1), background-color 180ms ease, border-color 180ms ease, color 180ms ease;
     }
-    .cta-box h3 { margin: 0 0 4px; font-size: 18px; letter-spacing: -0.02em; }
-    .cta-box p { margin: 0; font-size: 13.5px; color: var(--muted); max-width: 540px; }
+    .btn:active { transform: scale(0.97); }
+    .btn-accent {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-ink);
+      font-weight: 600;
+    }
+    .btn-ink {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: var(--bg);
+      font-weight: 600;
+    }
+    .btn-compact {
+      min-height: 36px;
+      padding: 0 14px;
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .btn:hover {
+        background: var(--surface-hi);
+        border-color: var(--accent);
+        color: #ffffff;
+        text-decoration: none;
+      }
+      .btn-accent:hover {
+        background: var(--accent-hi);
+        border-color: var(--accent-hi);
+        color: var(--accent-ink);
+      }
+      .btn-ink:hover {
+        background: #ffffff;
+        border-color: #ffffff;
+        color: var(--bg);
+      }
+    }
 
-    .faq-grid { display: grid; gap: 12px; margin-top: 12px; }
-    .faq-item {
-      background: var(--surface); border: 1px solid var(--line); border-radius: 10px;
-      padding: 15px 17px;
+    /* Breadcrumbs & Hero */
+    .breadcrumbs {
+      padding: 24px 0 8px;
+      font-size: var(--step-small);
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
     }
-    .faq-item h3 { margin: 0 0 6px; font-size: 15.5px; color: var(--ink); }
-    .faq-item p { margin: 0; font-size: 14px; color: var(--muted); }
+    .breadcrumbs a {
+      color: var(--muted);
+      text-decoration: none;
+    }
+    .breadcrumbs a:hover {
+      color: var(--accent-hi);
+      text-decoration: underline;
+    }
 
-    .sibling-section { margin: 32px 0 36px; }
-    .sibling-grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 12px; margin-top: 12px;
+    .hero {
+      padding: 12px 0 32px;
+      border-bottom: 1px solid var(--line);
     }
-    .sibling-card {
-      background: var(--surface); border: 1px solid var(--line); border-radius: 10px;
-      padding: 14px 16px; display: block; color: var(--ink);
-      transition: border-color 0.15s, background 0.15s;
-    }
-    .sibling-card:hover { background: var(--surface-alt); border-color: var(--ink); text-decoration: none; }
-    .sibling-eyebrow {
-      font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em;
-      color: var(--emerald); margin-bottom: 4px;
-    }
-    .sibling-title { font-size: 14px; font-weight: 700; color: var(--ink); }
-
-    footer {
-      border-top: 1px solid var(--line); padding: 18px 0 34px;
-      color: var(--muted); font-size: 12px;
-    }
-    .footer-top {
-      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+    .eyebrow {
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
       margin-bottom: 10px;
     }
-    .footer-guides {
-      display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center;
-      padding-top: 10px; border-top: 1px solid var(--line);
+    h1 {
+      margin: 0 0 16px;
+      font-size: var(--step-display);
+      font-weight: 400;
+      line-height: 1.04;
+      letter-spacing: -0.03em;
+      max-width: 24ch;
+      color: var(--ink);
     }
-    .footer-guides-label { font-weight: 700; color: var(--ink); }
+    .subtitle {
+      margin: 0 0 18px;
+      color: #b7c0ce;
+      font-size: var(--step-lead);
+      line-height: 1.45;
+      max-width: 68ch;
+    }
+    .meta-line {
+      font-size: var(--step-small);
+      color: var(--muted);
+      display: flex;
+      gap: 10px 20px;
+      flex-wrap: wrap;
+      margin-bottom: 22px;
+    }
+    .meta-chip {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: var(--radius);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      color: var(--ink);
+      font-size: 0.8125rem;
+    }
+    .cta-row {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* Quick Answer Summary */
+    .quick-card {
+      margin: 28px 0 32px;
+      background: var(--surface);
+      border: 1px solid var(--line-strong);
+      border-left: 3px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      max-width: 920px;
+    }
+    .quick-card .eyebrow { margin-bottom: 8px; }
+    .quick-card p {
+      margin: 0;
+      color: var(--ink);
+      font-size: var(--step-body);
+    }
+    .quick-card strong { color: #ffffff; font-weight: 600; }
+
+    /* Article Content */
+    .article-body {
+      max-width: 920px;
+    }
+    .guide-section {
+      margin: 36px 0;
+    }
+    .guide-section h2 {
+      margin: 0 0 14px;
+      font-size: var(--step-head);
+      font-weight: 500;
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--line);
+      color: var(--ink);
+    }
+    .guide-section p {
+      margin: 0 0 14px;
+      color: #cfd6e2;
+      max-width: 72ch;
+    }
+    .guide-section strong { color: #ffffff; font-weight: 600; }
+    .guide-steps {
+      margin: 14px 0 20px;
+      padding-left: 22px;
+      max-width: 72ch;
+    }
+    .guide-steps li {
+      margin-bottom: 12px;
+      color: #cfd6e2;
+    }
+
+    /* Crisp Light Federal Paper Proof Tables */
+    .paper-proof {
+      margin: 20px 0 24px;
+      background: var(--paper);
+      color: var(--paper-ink);
+      border: 1px solid var(--paper-line);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+    }
+    .paper-proof-bar {
+      background: var(--paper-ground);
+      border-bottom: 1px solid var(--paper-line);
+      padding: 9px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--paper-muted);
+    }
+    .table-wrap {
+      overflow-x: auto;
+      width: 100%;
+    }
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9375rem;
+      font-variant-numeric: tabular-nums;
+      color: var(--paper-ink);
+      background: var(--paper);
+    }
+    table.data-table th {
+      text-align: left;
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--paper-muted);
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--paper-line);
+      background: #f8fafc;
+      white-space: nowrap;
+    }
+    table.data-table td {
+      padding: 12px 16px;
+      border-bottom: 1px solid #e2e8f0;
+      vertical-align: top;
+      color: var(--paper-ink);
+    }
+    table.data-table tr:last-child td {
+      border-bottom: none;
+    }
+    table.data-table tbody tr:hover {
+      background: #f8fafc;
+    }
+    table.data-table strong {
+      color: var(--paper-ink);
+      font-weight: 600;
+    }
+    table.data-table code {
+      background: var(--paper-ground);
+      border: 1px solid var(--paper-line);
+      color: var(--paper-ink);
+    }
+    table.data-table a {
+      color: #1d4ed8;
+      text-decoration-color: rgba(29, 78, 216, 0.4);
+    }
+
+    /* Callouts */
+    .audit-banner {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 18px 20px;
+      border-radius: var(--radius);
+      margin: 20px 0;
+    }
+    .audit-banner.ok {
+      background: var(--ok-bg);
+      border: 1px solid var(--ok-border);
+      border-left: 3px solid var(--ok-ink);
+      color: var(--ok-ink);
+    }
+    .audit-banner.alert {
+      background: var(--bad-bg);
+      border: 1px solid var(--bad-border);
+      border-left: 3px solid var(--bad-ink);
+      color: var(--bad-ink);
+    }
+    .audit-banner-title {
+      font-size: 0.9375rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+    .audit-banner-sub {
+      font-size: 0.96875rem;
+      color: var(--ink);
+      margin-top: 6px;
+    }
+    .audit-banner-sub p {
+      margin: 0;
+      color: var(--ink);
+    }
+
+    /* Mid-page CTA Box */
+    .cta-box {
+      margin: 40px 0;
+      max-width: 920px;
+      background: var(--surface);
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius);
+      padding: 26px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .cta-box h3 {
+      margin: 0 0 6px;
+      font-size: 1.375rem;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+    .cta-box p {
+      margin: 0;
+      font-size: var(--step-small);
+      color: #b7c0ce;
+      max-width: 56ch;
+    }
+
+    /* FAQ */
+    .faq-grid {
+      display: grid;
+      gap: 10px;
+      margin-top: 16px;
+    }
+    .faq-item {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+    }
+    .faq-item h3 {
+      margin: 0 0 8px;
+      font-size: 1.125rem;
+      font-weight: 500;
+      color: var(--ink);
+    }
+    .faq-item p {
+      margin: 0;
+      font-size: 0.96875rem;
+      color: #b7c0ce;
+    }
+
+    /* Sibling Guides */
+    .sibling-section {
+      margin: 44px 0 48px;
+    }
+    .sibling-heading {
+      margin: 0 0 8px;
+      font-size: var(--step-head);
+      font-weight: 500;
+      letter-spacing: -0.02em;
+    }
+    .sibling-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 10px;
+      margin-top: 16px;
+    }
+    .sibling-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      display: block;
+      color: var(--ink);
+      text-decoration: none;
+      transition: border-color 180ms ease, background-color 180ms ease, transform 140ms ease;
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .sibling-card:hover {
+        background: var(--surface-hi);
+        border-color: var(--accent);
+        text-decoration: none;
+        transform: translateY(-1px);
+      }
+    }
+    .sibling-eyebrow {
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+    .sibling-title {
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: 1px solid var(--line);
+      padding: 28px 0 44px;
+      color: var(--muted);
+      font-size: var(--step-small);
+    }
+    .footer-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 14px 28px;
+      margin-bottom: 18px;
+    }
+    .footer-brand-note strong { color: var(--ink); font-weight: 500; }
+    .footer-meta {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .footer-guides {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      align-items: center;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+    }
+    .footer-guides-label {
+      font-weight: 500;
+      color: var(--ink);
+    }
+    .footer-guides a {
+      color: var(--muted);
+      font-weight: 400;
+    }
+    .footer-guides a:hover {
+      color: var(--accent-hi);
+    }
+
+    @media (max-width: 860px) {
+      .nav-links { display: none; }
+    }
+    @media (max-width: 600px) {
+      .pill-offline { display: none; }
+      .quick-card, .cta-box, .faq-item { padding: 18px; }
+    }
   </style>
 </head>
 <body>
-  <header>
-    <div class="container nav">
-      <a href="../index.html" class="brand" style="text-decoration:none;color:inherit;">
-        <div class="brand-mark">347</div>
+  <header class="site-header">
+    <div class="wrap nav-bar">
+      <a href="../index.html" class="wordmark">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <rect x="2" y="2" width="20" height="20" rx="3" fill="#5a9bfc" />
+          <path d="M6.5 8.5H17.5M6.5 12H14.5M6.5 15.5H11.5" stroke="#0a0d14" stroke-width="2" stroke-linecap="square" />
+        </svg>
         <span>WagePacket347</span>
-        <span class="brand-sub">DOL Form WH-347 (Rev. Jan 2025 · OMB 1235-0008)</span>
       </a>
-      <div class="nav-right">
-        <span class="pill-offline"><span class="dot"></span>0 bytes uploaded · CSP Offline Lock</span>
-        <a href="../index.html?demo=1" class="btn btn-sm btn-emerald">Run 1-Click DOL Shortfall Audit Demo</a>
-        <a href="../index.html" class="btn btn-sm btn-primary">Open Offline WH-347 Engine</a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a class="nav-link" href="../index.html#how-it-works">Workflow</a>
+        <a class="nav-link" href="../index.html#live-math">Live math</a>
+        <a class="nav-link" href="../index.html#pricing">Pricing</a>
+        <a class="nav-link" href="#faq">FAQ</a>
+      </nav>
+      <div class="nav-actions">
+        <span class="pill-offline"><span class="dot" aria-hidden="true"></span>0 bytes uploaded · CSP offline</span>
+        <a href="../index.html?demo=1" class="btn btn-compact">Run Shortfall Demo</a>
+        <a href="../index.html" class="btn btn-accent btn-compact">Open WH-347 Engine</a>
       </div>
     </div>
   </header>
 
-  <main class="container">
+  <main class="wrap">
     <nav class="breadcrumbs" aria-label="Breadcrumb">
       <a href="../index.html">WagePacket347 Offline Engine</a>
-      <span>/</span>
+      <span aria-hidden="true">/</span>
       <span>Davis-Bacon &amp; WH-347 Guides</span>
-      <span>/</span>
+      <span aria-hidden="true">/</span>
       <span>29 CFR 5.23 Fringe Annualization</span>
     </nav>
 
@@ -320,22 +748,23 @@
       <h1>Davis-Bacon Fringe Annualization (29 CFR 5.23): The 2,080-Hour Formula Explained</h1>
       <p class="subtitle">Never guess your Form WH-347 Column 6A hourly credit. Under 29 CFR 5.23–5.32, employer contributions to bona fide health, pension, vacation, and apprenticeship plans must be annualized across total hours worked (standard 2,080 hrs/yr).</p>
       <div class="meta-line">
-        <span>Updated: 2026-12-07</span>
-        <span>7 min compliance math</span>
-        <span>Standard: DOL Form WH-347 (Rev. Jan 2025 · OMB 1235-0008)</span>
+        <span class="meta-chip">Updated: 2026-12-08</span>
+        <span class="meta-chip">7 min compliance math</span>
+        <span class="meta-chip">Standard: DOL Form WH-347 (Rev. Jan 2025 · OMB 1235-0008)</span>
       </div>
       <div class="cta-row">
-        <a href="../index.html" class="btn btn-primary">Open Offline WH-347 Engine</a>
-        <a href="../index.html?demo=1" class="btn btn-emerald">Run 1-Click DOL Shortfall Audit Demo</a>
+        <a href="../index.html" class="btn btn-accent">Open Offline WH-347 Engine</a>
+        <a href="../index.html?demo=1" class="btn">Run 1-Click DOL Shortfall Audit Demo</a>
       </div>
     </section>
 
-    <section class="quick-card">
-      <div class="eyebrow">Exact 29 CFR 5.23 Annualization Formula</div>
-      <p><strong>Column 6A Hourly Fringe Credit = Total Annual Employer Bona Fide Contribution &divide; 2,080 Hours</strong> (or actual annual hours worked across both Davis-Bacon and private jobs). For example, <code>$20,800/yr</code> across Health, 401(k) Match, PTO, and JATC Training &divide; <code>2,080</code> = <strong>$10.00/hr Column 6A credit</strong>. Any remaining Wage Determination fringe obligation must be paid in cash under <strong>Column 6B</strong>.</p>
-    </section>
+    <div class="article-body">
+      <section class="quick-card">
+        <div class="eyebrow">Exact 29 CFR 5.23 Annualization Formula</div>
+        <p><strong>Column 6A Hourly Fringe Credit = Total Annual Employer Bona Fide Contribution &divide; 2,080 Hours</strong> (or actual annual hours worked across both Davis-Bacon and private jobs). For example, <code>$20,800/yr</code> across Health, 401(k) Match, PTO, and JATC Training &divide; <code>2,080</code> = <strong>$10.00/hr Column 6A credit</strong>. Any remaining Wage Determination fringe obligation must be paid in cash under <strong>Column 6B</strong>.</p>
+      </section>
 
-    <section class="guide-section">
+      <section class="guide-section">
 <h2>1. Why the DOL Requires Annualization (29 CFR 5.23–5.32)</h2>
 <p>Contractors cannot take an annual or monthly health-insurance premium paid on a worker’s behalf and divide it solely by the hours that worker spent on a federal prevailing-wage job. Doing so artificially inflates the hourly fringe credit on public work and uses federal prevailing-wage credits to subsidize private commercial work—which the DOL strictly prohibits under <strong>29 CFR 5.31</strong> and <strong>29 CFR 5.23</strong>.</p>
 <p>Instead, the annualization principle requires dividing total annual employer contributions to each <strong>bona fide fringe benefit plan</strong> by the employee’s total annual hours worked (standard full-time denominator: <code>2,080</code> hours/year).</p>
@@ -343,7 +772,12 @@
 <section class="guide-section">
 <h2>2. Worked Example: Turning 4 Benefit Plans into Column 6A ($10.00/hr)</h2>
 <p>Here is the exact calculation built into our <a href="../index.html?demo=1">live sample crew audit</a> for a contractor contributing <code>$20,800.00/year</code> per full-time worker across four bona fide plans:</p>
-<div class="table-wrap"><table class="data-table"><thead><tr>
+<div class="paper-proof">
+      <div class="paper-proof-bar">
+        <span>DOL Form WH-347 · Compliance Proof Schedule</span>
+        <span>OMB 1235-0008 (Rev. Jan 2025)</span>
+      </div>
+      <div class="table-wrap"><table class="data-table"><thead><tr>
 <th>Bona Fide Benefit Plan (29 CFR 5.29)</th>
 <th>Annual Employer Cost</th>
 <th>÷ 2,080 Hours</th>
@@ -379,7 +813,7 @@
 <td><strong>2,080 hrs</strong></td>
 <td><strong>$10.00 / hr</strong></td>
 </tr>
-</tbody></table></div>
+</tbody></table></div></div>
 </section>
 <section class="guide-section">
 <h2>3. Computing Column 6B (Cash in Lieu of Fringe)</h2>
@@ -401,38 +835,39 @@
 <p>In <a href="../index.html">WagePacket347’s Bona Fide Fringe Annualizer tab</a>, you can enter contributions on an <code>annual</code>, <code>quarterly</code> (<code>× 4</code>), <code>monthly</code> (<code>× 12</code>), or <code>weekly</code> (<code>× 52</code>) schedule and customize the annualization denominator if seasonal crews work fewer or more than <code>2,080</code> hours. The engine computes exact integer-cent credits and pushes them onto Form WH-347 Page 1 Column 6A automatically.</p>
 </section>
 
-    <section class="cta-box">
-      <div>
-        <h3>Audit your next weekly payroll in 30 seconds — 100% offline</h3>
-        <p>Load a Gusto, QuickBooks Online, or ADP CSV—or inspect our 5-worker California electrical/laborer demo crew with an intentional $151.80 DOL fringe shortfall.</p>
-      </div>
-      <div class="cta-row">
-        <a href="../index.html" class="btn btn-primary">Open Offline WH-347 Engine</a>
-        <a href="../index.html?demo=1" class="btn btn-emerald">Run 1-Click DOL Shortfall Audit Demo</a>
-      </div>
-    </section>
+      <section class="cta-box">
+        <div>
+          <h3>Audit your next weekly payroll in 30 seconds — 100% offline</h3>
+          <p>Load a Gusto, QuickBooks Online, or ADP CSV—or inspect our 5-worker California electrical/laborer demo crew with an intentional $151.80 DOL fringe shortfall.</p>
+        </div>
+        <div class="cta-row">
+          <a href="../index.html" class="btn btn-accent">Open Offline WH-347 Engine</a>
+          <a href="../index.html?demo=1" class="btn btn-ink">Run Shortfall Audit Demo</a>
+        </div>
+      </section>
 
-    <section class="guide-section">
-      <h2>Frequently Asked Questions</h2>
-      <div class="faq-grid">
-        <div class="faq-item">
-          <h3>Can I use an annualization denominator other than 2,080 hours?</h3>
-          <p>Yes. While <code>2,080</code> hours (40 hours &times; 52 weeks) is the standard full-time benchmark under 29 CFR 5.23, DOL guidance permits using actual total hours worked by the employee during the year when documented (for example, <code>1,800</code> hours for seasonal trades). WagePacket347 lets you adjust the annualization denominator directly in Tab 3.</p>
-        </div>
+      <section class="guide-section" id="faq">
+        <h2>Frequently Asked Questions</h2>
+        <div class="faq-grid">
+          <div class="faq-item">
+            <h3>Can I use an annualization denominator other than 2,080 hours?</h3>
+            <p>Yes. While <code>2,080</code> hours (40 hours &times; 52 weeks) is the standard full-time benchmark under 29 CFR 5.23, DOL guidance permits using actual total hours worked by the employee during the year when documented (for example, <code>1,800</code> hours for seasonal trades). WagePacket347 lets you adjust the annualization denominator directly in Tab 3.</p>
+          </div>
 <div class="faq-item">
-          <h3>Do Registered Apprentices receive 100% of the fringe rate or a percentage?</h3>
-          <p>Unless the approved apprenticeship program standards explicitly state a reduced fringe percentage, Registered Apprentices (<code>RA</code>) receive their apprenticeship percentage of the Journeyworker <strong>Base Rate</strong> (e.g., <code>65%</code> of <code>$58.50 = $38.03/hr</code>) plus <strong>100% of the required fringe benefit package</strong> (<code>$24.20/hr</code> total = <code>$10.00</code> Col 6A + <code>$14.20</code> Col 6B).</p>
-        </div>
+            <h3>Do Registered Apprentices receive 100% of the fringe rate or a percentage?</h3>
+            <p>Unless the approved apprenticeship program standards explicitly state a reduced fringe percentage, Registered Apprentices (<code>RA</code>) receive their apprenticeship percentage of the Journeyworker <strong>Base Rate</strong> (e.g., <code>65%</code> of <code>$58.50 = $38.03/hr</code>) plus <strong>100% of the required fringe benefit package</strong> (<code>$24.20/hr</code> total = <code>$10.00</code> Col 6A + <code>$14.20</code> Col 6B).</p>
+          </div>
 <div class="faq-item">
-          <h3>What happens if Column 6A exceeds the Wage Determination fringe requirement?</h3>
-          <p>If your Column 6A bona fide benefit credit exceeds the required WD fringe rate, <strong>Column 6B becomes $0.00/hr</strong>. However, under DOL rules, excess bona fide fringe payments generally cannot be used to offset a shortfall in the required <em>cash</em> Base Wage rate.</p>
+            <h3>What happens if Column 6A exceeds the Wage Determination fringe requirement?</h3>
+            <p>If your Column 6A bona fide benefit credit exceeds the required WD fringe rate, <strong>Column 6B becomes $0.00/hr</strong>. However, under DOL rules, excess bona fide fringe payments generally cannot be used to offset a shortfall in the required <em>cash</em> Base Wage rate.</p>
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
+    </div>
 
     <section class="sibling-section">
       <div class="eyebrow">Related Compliance Guides</div>
-      <h2 style="margin:0 0 6px;font-size:19px;">More Davis-Bacon &amp; Form WH-347 Engineering Guides</h2>
+      <h2 class="sibling-heading">More Davis-Bacon &amp; Form WH-347 Engineering Guides</h2>
       <div class="sibling-grid">
         <a href="gusto-to-wh347-certified-payroll.html" class="sibling-card">
           <div class="sibling-eyebrow">Gusto → DOL Form WH-347 Workflow</div>
@@ -458,10 +893,14 @@
     </section>
   </main>
 
-  <footer class="container">
+  <footer class="wrap site-footer">
     <div class="footer-top">
-      <div><strong>WagePacket347</strong> · Browser-local DOL Form WH-347 (Rev. Jan 2025, OMB 1235-0008) engine · Zero telemetry, zero network uploads.</div>
-      <div>One-time $89 Project Pass / $149 Bookkeeper Pass · Powered by Polar.sh.</div>
+      <div class="footer-brand-note"><strong>WagePacket347</strong> · Browser-local DOL Form WH-347 (Rev. Jan 2025, OMB 1235-0008) engine · Zero telemetry, zero network uploads.</div>
+      <div class="footer-meta">
+        <span>One-time $89 Project Pass / $149 Bookkeeper Pass</span>
+        <a href="../privacy.html">Privacy Policy</a>
+        <a href="mailto:pureporestudio@gmail.com">pureporestudio@gmail.com</a>
+      </div>
     </div>
     <div class="footer-guides">
       <span class="footer-guides-label">Davis-Bacon &amp; WH-347 Guides:</span>
